@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { complete } from '../server/vision-provider.js'
 
-test('cloud route is fixed, private, free and retains all photo angles', async (t) => {
+test('cloud route is private, free and retains all photo angles', async (t) => {
   const oldKey = process.env.OPENROUTER_API_KEY
   process.env.OPENROUTER_API_KEY = 'synthetic-test-key'
   t.after(() => {
@@ -32,7 +32,7 @@ test('cloud route is fixed, private, free and retains all photo angles', async (
     'Bearer synthetic-test-key',
   )
   assert.equal(request.options.redirect, 'error')
-  assert.equal(request.body.model, 'nvidia/nemotron-3.5-super-vl:free')
+  assert.equal(request.body.model, 'openrouter/free')
   assert.equal(request.body.provider.data_collection, 'deny')
   assert.deepEqual(request.body.provider.max_price, {
     prompt: 0,

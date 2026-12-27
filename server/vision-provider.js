@@ -1,4 +1,4 @@
-// Local requests stay on llama.cpp; the hosted instance uses a fixed free model.
+// Local requests stay on llama.cpp; the hosted instance uses only privacy-filtered free models.
 export async function complete({
   endpoint,
   cloud,
@@ -29,7 +29,7 @@ export async function complete({
   }
   if (cloud)
     Object.assign(body, {
-      model: 'nvidia/nemotron-3.5-super-vl:free',
+      model: 'openrouter/free',
       reasoning: { enabled: false },
       provider: {
         require_parameters: true,
