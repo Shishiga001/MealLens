@@ -171,12 +171,18 @@ app.post('/api/auth', limit(15, 900000), async (req, res) => {
 })
 app.post('/api/ai', limit(12), async (req, res) => {
   if (!local) {
-    if (env.AI_ENABLED !== '1') fail(503)
+    if (
+      env.AI_ENABLED !== '1' ||
+      !env.OPENROUTER_API_KEY ||
+      !env.AI_ALLOWED_LOGIN?.trim()
+    )
+      fail(503)
     const [session] = await transaction((q) =>
       q(
-        'SELECT uid FROM sessions WHERE token=? AND expires>?',
+        'SELECT a.id FROM sessions s JOIN accounts a ON a.id=s.uid WHERE s.token=? AND s.expires>? AND a.login=?',
         req.token,
         Date.now(),
+        env.AI_ALLOWED_LOGIN.trim().toLowerCase(),
       ),
     )
     if (!session) fail(401)
@@ -234,8 +240,9 @@ app.post('/api/ai', limit(12), async (req, res) => {
         : !input.images.length && !input.note
   )
     fail(400)
+  if (!local && !['meal', 'label'].includes(input.mode)) fail(503)
   try {
-    res.json(await infer(input))
+    res.json(await infer(input, undefined, false, !local))
   } catch (e) {
     fail(e.status === 429 ? 429 : 503)
   }

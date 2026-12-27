@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { recognize } from './recognition.js'
 import { questions, feedback, applyAnswers } from './dialogue.js'
 import { endpoint } from './model-config.js'
+import { complete } from './vision-provider.js'
 const meal = z.object({
   visualSummary: z.string().max(240),
   items: z
@@ -116,6 +117,7 @@ export async function infer(
   },
   observe,
   retry = false,
+  cloud = false,
 ) {
   if (running) throw Object.assign(Error(), { status: 429 })
   const images = [...new Set(inputImages)]
@@ -178,32 +180,15 @@ export async function infer(
   const started = Date.now()
   running = true
   try {
-    const r = await fetch(endpoint + '/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    const r = await complete({
+      endpoint,
+      cloud,
+      mode,
+      format,
+      images,
+      prompt,
       signal: AbortSignal.timeout(retry ? 32000 : 90000),
-      body: JSON.stringify({
-        temperature: 0,
-        max_tokens: 1100,
-        messages: [
-          {
-            role: 'user',
-            content: [
-              ...images.map((url) => ({
-                type: 'image_url',
-                image_url: { url },
-              })),
-              { type: 'text', text: prompt },
-            ],
-          },
-        ],
-        response_format: {
-          type: 'json_schema',
-          json_schema: { name: mode, schema: format },
-        },
-      }),
     })
-    if (!r.ok) throw Error('AI ' + r.status)
     const data = schema.parse(
       JSON.parse((await r.json()).choices[0].message.content),
     )
@@ -225,6 +210,7 @@ export async function infer(
           { mode, images, stage, answers, note, plate },
           undefined,
           true,
+          cloud,
         )
         if (second.items.length) return second
       } catch {}
