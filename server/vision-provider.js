@@ -1,17 +1,19 @@
 import sharp from 'sharp'
+import { setTimeout as delay } from 'node:timers/promises'
 
-// Groq accepts at most three images. Preserve all five angles as individual
+// Keep at most two billed images per scan to fit the free token limit. Preserve all five angles as individual
 // panels instead of dropping photos or counting the same serving twice.
 export async function groqImages(images) {
-  if (images.length <= 3) return images
+  if (images.length <= 2) return images
+  const size = Math.ceil(images.length / 2)
   const result = []
-  for (let i = 0; i < images.length; i += 2) {
+  for (let i = 0; i < images.length; i += size) {
     if (i + 1 === images.length) {
       result.push(images[i])
       break
     }
     const panels = await Promise.all(
-      images.slice(i, i + 2).map((url) =>
+      images.slice(i, i + size).map((url) =>
         sharp(Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'), {
           limitInputPixels: 16000000,
         })
@@ -21,7 +23,12 @@ export async function groqImages(images) {
       ),
     )
     const buffer = await sharp({
-      create: { width: 1280, height: 640, channels: 3, background: '#ffffff' },
+      create: {
+        width: panels.length * 640,
+        height: 640,
+        channels: 3,
+        background: '#ffffff',
+      },
     })
       .composite(panels.map((input, j) => ({ input, left: j * 640, top: 0 })))
       .jpeg({ quality: 85 })
@@ -57,7 +64,7 @@ export async function complete({
             text:
               prompt +
               (views.length < images.length
-                ? ' Some images contain two separate side-by-side photos of the same serving; consider every panel once.'
+                ? ' Some images contain multiple separate side-by-side photos of the same serving; consider every panel once.'
                 : ''),
           },
         ],
@@ -74,21 +81,43 @@ export async function complete({
     body.max_completion_tokens = body.max_tokens
     delete body.max_tokens
   }
-  const r = await fetch(
-    cloud
-      ? 'https://api.groq.com/openai/v1/chat/completions'
-      : endpoint + '/v1/chat/completions',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(cloud ? { Authorization: 'Bearer ' + key } : {}),
+  const request = () =>
+    fetch(
+      cloud
+        ? 'https://api.groq.com/openai/v1/chat/completions'
+        : endpoint + '/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(cloud ? { Authorization: 'Bearer ' + key } : {}),
+        },
+        redirect: 'error',
+        signal,
+        body: JSON.stringify(body),
       },
-      redirect: 'error',
-      signal,
-      body: JSON.stringify(body),
-    },
-  )
+    )
+  let r = await request()
+  // Free Groq quota refills shortly. Retry one 429 within the original timeout,
+  // honoring retry-after; never loop or retry a daily/exhausted quota.
+  if (cloud && r.status === 429) {
+    const header = r.headers.get('retry-after')
+    const seconds = header === null ? 30 : Number(header)
+    const wait = Number.isFinite(seconds)
+      ? seconds * 1000
+      : Date.parse(header) - Date.now()
+    if (Number.isFinite(wait) && wait >= 0 && wait <= 60000) {
+      console.info('meal-ai rate-limit wait', Math.ceil(wait / 1000))
+      try {
+        await delay(wait + 250, undefined, { signal })
+        const next = await request()
+        await r.body?.cancel().catch(() => {})
+        r = next
+      } catch (e) {
+        if (!signal?.aborted) throw e
+      }
+    }
+  }
   if (!r.ok) {
     let category = 'upstream'
     if (cloud) {

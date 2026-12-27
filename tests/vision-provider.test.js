@@ -52,11 +52,10 @@ test('cloud route uses Groq and preserves all five angles', async (t) => {
   const images = request.body.messages[0].content
     .filter((x) => x.type === 'image_url')
     .map((x) => x.image_url.url)
-  assert.equal(images.length, 3)
-  assert.equal(images[2], input.images[4])
-  for (const pair of images.slice(0, 2)) {
+  assert.equal(images.length, 2)
+  for (const [i, pair] of images.entries()) {
     const m = await sharp(Buffer.from(pair.split(',')[1], 'base64')).metadata()
-    assert.equal(m.width, 1280)
+    assert.equal(m.width, i === 0 ? 1920 : 1280)
     assert.equal(m.height, 640)
   }
   assert.match(request.body.messages[0].content.at(-1).text, /side-by-side/)
@@ -80,7 +79,7 @@ test('hosted scan requires the allowed authenticated user and returns a matched 
     globalThis.fetch = async (url, options) => {
       if (url !== 'https://api.groq.com/openai/v1/chat/completions') return fetchReal(url, options);
       const body = JSON.parse(options.body);
-      if (body.messages[0].content.filter(x => x.type === 'image_url').length !== 3) throw Error('Lost photo angles');
+      if (body.messages[0].content.filter(x => x.type === 'image_url').length !== 2) throw Error('Lost photo angles');
       return Response.json({choices:[{message:{content:JSON.stringify({
         visualSummary:'Cooked rice', neededView:'none',
         items:[{description:'cooked white rice',uncertain:false,wholePieces:0,grams:150}]
@@ -157,4 +156,37 @@ test('hosted scan requires the allowed authenticated user and returns a matched 
       .status,
     503,
   )
+})
+
+test('cloud retries a brief quota limit once and does not retry long quota limits', async (t) => {
+  const oldKey = process.env.GROQ_API_KEY
+  process.env.GROQ_API_KEY = 'synthetic-test-key'
+  t.after(() => {
+    if (oldKey === undefined) delete process.env.GROQ_API_KEY
+    else process.env.GROQ_API_KEY = oldKey
+  })
+  let calls = 0
+  let retryAfter = '0'
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++
+    if (calls === 1 || retryAfter === '3600')
+      return Response.json(
+        { error: { message: 'Rate limit' } },
+        { status: 429, headers: { 'retry-after': retryAfter } },
+      )
+    return Response.json({})
+  })
+  const input = {
+    cloud: true,
+    endpoint: 'http://127.0.0.1:8193',
+    mode: 'meal',
+    format: { type: 'object' },
+    images: [],
+    prompt: 'Test',
+  }
+  assert.equal((await complete(input)).status, 200)
+  assert.equal(calls, 2)
+  retryAfter = '3600'
+  await assert.rejects(complete(input), (e) => e.status === 429)
+  assert.equal(calls, 3)
 })
