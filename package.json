@@ -13,7 +13,8 @@
     "dev": "vite",
     "e2e": "playwright test",
     "ai": "node --env-file-if-exists=.env scripts/model.js",
-    "launch": "node --env-file-if-exists=.env scripts/launch.js"
+    "launch": "node --env-file-if-exists=.env scripts/launch.js",
+    "worker": "node --env-file-if-exists=.env --env-file=.env.worker scripts/worker.js"
   },
   "keywords": [],
   "author": "",
