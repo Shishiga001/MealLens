@@ -120,3 +120,7 @@ npm.cmd run e2e
 Для первого прогона нужен Chrome, для второго WebKit. LIVE_AI требует запущенный llama-server. LIVE_OFF отправляет публичный тестовый код в Open Food Facts. Без этих переменных зависимые тесты пропускаются. Тесты используют свои порты 4189 и 4197 и SQLite в памяти. Для проверки API на PostgreSQL задайте TEST_DATABASE_URL **только для отдельной локальной тестовой БД**. Для измерений версии 0.3 см. [сравнение моделей](docs/RECOGNITION.md). Для исходных небольших групп запустите `node scripts/benchmark.js` и `node scripts/benchmark.js --holdout` с моделью.
 
 Подробности приведены в [описании архитектуры](docs/ARCHITECTURE.md), [отчёте о проверке](docs/ACCURACY.md) и [истории изменений](CHANGELOG.md).
+
+## Лицензия
+
+Copyright © 2026 Shishiga001. Оригинальный программный код MealLens распространяется по [GNU GPL-3.0-only](LICENSE). Лицензии сторонних компонентов и источников данных указаны в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,6 +1,7 @@
 {
   "name": "meallens",
   "version": "1.0.1",
+  "license": "GPL-3.0-only",
   "description": "MealLens offline food diary with local vision",
   "scripts": {
     "test": "node --test tests/*.test.js",
