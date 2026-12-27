@@ -52,6 +52,21 @@ export async function complete({
       body: JSON.stringify(body),
     },
   )
-  if (!r.ok) throw Object.assign(Error('AI ' + r.status), { status: r.status })
+  if (!r.ok) {
+    let category = 'upstream'
+    if (cloud) {
+      // Only record fixed diagnostic categories; never log a user prompt, photo, or key.
+      const error = await r.json().catch(() => ({}))
+      const msg = String(error.error?.message || '').toLowerCase()
+      if (/data policy|data collection|privacy|zero data retention/.test(msg)) category = 'privacy'
+      else if (/max_price|maximum price|pricing/.test(msg)) category = 'price-filter'
+      else if (/no endpoints|no providers|no available|not found/.test(msg)) category = 'unavailable'
+      else if (/schema|response_format|unsupported parameter|invalid parameter/.test(msg)) category = 'format'
+      else if (r.status === 401 || r.status === 403) category = 'credentials'
+      else if (r.status === 429) category = 'rate-limit'
+      else if (r.status === 402) category = 'credits'
+    }
+    throw Object.assign(Error('AI ' + r.status), { status: r.status, category })
+  }
   return r
 }

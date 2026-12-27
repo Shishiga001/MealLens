@@ -17,6 +17,7 @@ import { z } from 'zod'
 import { batch } from './records.js'
 import { sync, transaction } from './db.js'
 import { infer } from './ai.js'
+import { readFileSync } from 'node:fs'
 import {watch,announce} from './updates.js'
 const app = express(),
   env = process.env,
@@ -75,6 +76,11 @@ const limit = (limit, windowMs = 60000) =>
     legacyHeaders: false,
     message: { error: 429 },
   })
+if (!local) app.use('/api/ai', (req, res, next) => {
+  const started = Date.now()
+  res.on('finish', () => console.info('meal-ai request', res.statusCode, Date.now() - started))
+  next()
+})
 app.use(
   '/api',
   limit(150),
@@ -244,6 +250,8 @@ app.post('/api/ai', limit(12), async (req, res) => {
   try {
     res.json(await infer(input, undefined, false, !local))
   } catch (e) {
+    if (!local)
+      console.warn('meal-ai failed', e.status || 0, e.category || e.name)
     fail(e.status === 429 ? 429 : 503)
   }
 })
@@ -299,6 +307,14 @@ app.use((err, req, res, next) => {
   if (status === 500) console.error(err.code || err.name)
   res.status(status).json({ error: status })
 })
-app.listen(port, local ? '127.0.0.1' : env.HOST || '127.0.0.1', () =>
-  console.log(origin || 'http://127.0.0.1:' + port),
-)
+app.listen(port, local ? '127.0.0.1' : env.HOST || '127.0.0.1', () => {
+  console.log(origin || 'http://127.0.0.1:' + port)
+  const until = Date.parse(env.AI_DIAGNOSTIC_UNTIL || '')
+  if (!local && env.AI_ENABLED === '1' && env.OPENROUTER_API_KEY && Date.now() < until) {
+    // Opt-in expiring diagnostic with a synthetic image, not the user's data.
+    const image = 'data:image/jpeg;base64,' + readFileSync(new URL('./diagnostic.jpg', import.meta.url)).toString('base64')
+    infer({ mode: 'meal', stage: 'quick', images: [image] }, () => {}, false, true)
+      .then(result => console.info('meal-ai self-test OK', result.items.length))
+      .catch(e => console.warn('meal-ai self-test FAILED', e.status || 0, e.category || e.name))
+  }
+})
