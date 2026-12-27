@@ -1,5 +1,6 @@
 import { openDB } from 'idb'
 import { useSyncExternalStore } from 'react'
+import { nativeIOS, nativeApi } from './native-api.js'
 const db = await openDB('nutriq', 1, {
   upgrade(db) {
     db.createObjectStore('accounts')
@@ -55,6 +56,7 @@ async function mutate(fn, id = key()) {
   channel?.postMessage(id)
 }
 export async function api(path, body, signal) {
+  if (nativeIOS) return nativeApi(path, body, signal)
   const res = await fetch('/api/' + path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

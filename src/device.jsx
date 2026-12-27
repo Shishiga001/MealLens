@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { Download, Smartphone, RefreshCw, Check, WifiOff } from 'lucide-react'
 import { version } from '../package.json'
 import { useApp, Button } from './ui'
+import { nativeIOS } from './native-api.js'
 let promptEvent
 let justInstalled = false
 let registration
 const sw = navigator.serviceWorker
 const standalone = matchMedia('(display-mode: standalone)')
 const installed = () =>
-  justInstalled || standalone.matches || navigator.standalone === true
+  nativeIOS || justInstalled || standalone.matches || navigator.standalone === true
 const signal = () => window.dispatchEvent(new Event('nutriq-device'))
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault()
@@ -20,12 +21,13 @@ window.addEventListener('appinstalled', () => {
   promptEvent = null
   signal()
 })
-if (import.meta.env.PROD && sw)
+if (!nativeIOS && import.meta.env.PROD && sw)
   registration = sw
     .register('/sw.js', { updateViaCache: 'none' })
     .catch(() => null)
 
 async function status(repair = false) {
+  if (nativeIOS) return 'ready'
   if (!registration || !sw) return 'unavailable'
   const reg = await registration
   if (!reg) return 'unavailable'
@@ -113,7 +115,7 @@ export function Device() {
       <div className="row">
         <Smartphone size={19} />
         <b>MealLens · {version}</b>
-        <Button
+        {!nativeIOS && <Button
           className="textbtn icon"
           disabled={busy}
           icon={RefreshCw}
@@ -142,7 +144,7 @@ export function Device() {
               wait(false)
             }
           }}
-        />
+        />}
       </div>
       <small role="status">
         {state === 'ready' ? <Check size={16} /> : <WifiOff size={16} />}

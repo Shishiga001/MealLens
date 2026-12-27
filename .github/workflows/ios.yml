@@ -1,0 +1,58 @@
+name: iOS IPA for AltStore
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Build bundled MealLens frontend
+        env:
+          VITE_MEALLENS_API_ORIGIN: ${{ secrets.MEALLENS_IOS_API_ORIGIN }}
+        run: |
+          node -e 'const u = new URL(process.env.VITE_MEALLENS_API_ORIGIN); if (u.protocol !== "https:" || u.origin !== process.env.VITE_MEALLENS_API_ORIGIN) process.exit(1)'
+          npm ci
+          npm test
+          npm run build
+          npx cap sync ios
+      - name: Build unsigned iPhone app
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/meallens-ios" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" build
+      - name: Prepare IPA for AltStore signing
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          app="$RUNNER_TEMP/meallens-ios/Build/Products/Release-iphoneos/App.app"
+          test -d "$app"
+          test -s "$app/public/index.html"
+          cp LICENSE THIRD_PARTY_NOTICES.md "$app/"
+          printf 'Corresponding source: https://github.com/%s/tree/%s\n' "$GITHUB_REPOSITORY" "$GITHUB_SHA" > "$app/MEALLENS-SOURCE.txt"
+          ditto "$app" "$RUNNER_TEMP/ipa/Payload/App.app"
+          cd "$RUNNER_TEMP/ipa"
+          ditto -c -k --keepParent Payload MealLens.ipa
+          unzip -t MealLens.ipa
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' Payload/App.app/Info.plist
+          file Payload/App.app/App
+          shasum -a 256 MealLens.ipa > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MealLens-iOS-AltStore
+          path: |
+            ${{ runner.temp }}/ipa/MealLens.ipa
+            ${{ runner.temp }}/ipa/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

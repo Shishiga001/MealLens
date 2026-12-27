@@ -20,7 +20,13 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>LSRequiresIPhoneOS</key>
+	<key>NSCameraUsageDescription</key>
+    <string>Take pictures of meals and scan food labels.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Select meal photos for your nutrition diary.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Save meal images and exports when requested.</string>
+    <key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
