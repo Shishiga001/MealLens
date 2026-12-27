@@ -1,0 +1,9 @@
+{$NUTRIQ_DOMAIN} {
+    encode zstd gzip
+    header Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+    reverse_proxy {$NUTRIQ_UPSTREAM:127.0.0.1:4173} {
+        transport http {
+            response_header_timeout 105s
+        }
+    }
+}

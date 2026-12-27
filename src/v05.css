@@ -1,0 +1,275 @@
+.calendar-strip,
+.week-tiles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.calendar-strip {
+  margin: 12px 0;
+  padding: 5px 0;
+  border-block: 1px solid var(--line);
+}
+.calendar-strip button,
+.week-tiles button {
+  padding: 7px 0;
+  gap: 1px;
+  flex-direction: column;
+  background: none;
+  min-width: 0;
+}
+.calendar-strip small {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.calendar-strip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+.calendar-strip .has-log {
+  background: var(--accent);
+}
+.calendar-strip button[aria-pressed='true'],
+.week-tiles button[aria-pressed='true'],
+.topics button[aria-pressed='true'],
+.vision-tools button[aria-pressed='true'],
+.meal-choice button[aria-pressed='true'] {
+  background: var(--action);
+  color: var(--action-text);
+}
+.calendar-strip [aria-pressed='true'] small,
+.week-tiles [aria-pressed='true'] small {
+  color: inherit;
+}
+.calendar-strip [aria-pressed='true'] .has-log {
+  background: currentColor;
+}
+.diary-row {
+  background: var(--input);
+  display: flex;
+  border-radius: 15px;
+  align-items: center;
+  margin-top: 6px;
+  padding-right: 6px;
+}
+.diary-row .entry {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  touch-action: pan-y;
+}
+.diary-row .entry span {
+  min-width: 0;
+}
+.diary-row .entry b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.entry-macros {
+  display: block;
+  font-size: 11px;
+  padding-top: 3px;
+}
+.thumb {
+  border-radius: 11px;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+}
+.draft-note {
+  margin-top: 14px;
+}
+.toast .row {
+  white-space: nowrap;
+}
+.toast button {
+  color: var(--ink);
+  background: var(--panel);
+}
+.week-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+}
+.week-tiles button {
+  background: var(--input);
+  min-height: 62px;
+}
+.vision-tools button,
+.topics button,
+.menu .topics button {
+  font-size: 12px;
+  padding: 6px 9px;
+  min-height: 36px;
+  min-width: 34px;
+}
+.vision-tools > .stack {
+  margin: 10px 0;
+  padding: 12px;
+  background: var(--input);
+  border-radius: 16px;
+}
+.trace-box {
+  position: relative;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+.trace-box img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+.trace-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: white;
+  stroke-width: 0.6;
+  fill: #91d3ff50;
+  filter: drop-shadow(0 1px 2px #172636);
+}
+.trace-box ellipse {
+  fill: #fff;
+}
+.trace-box polyline {
+  stroke: #ffc86e;
+  stroke-width: 1;
+}
+.menu .between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.menu .topics {
+  flex-wrap: wrap;
+}
+.meal-choice {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.meal-choice details {
+  margin: 4px 0 10px;
+}
+.meal-choice summary,
+.workout summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.meal-choice details small {
+  display: block;
+  margin: 10px 0;
+}
+.meal-choice .row {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.scan-busy {
+  overflow: hidden;
+  position: relative;
+  padding: 15px;
+}
+.scan-busy:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+  animation: travel 1.25s infinite ease-in-out alternate;
+}
+@keyframes travel {
+  to {
+    transform: translateX(138%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arc {
+    transition: stroke-dasharray 0.6s ease;
+  }
+  .bar i {
+    transition: width 0.5s ease;
+  }
+  .meal-choice,
+  .diary-row {
+    animation: appear05 0.25s ease-out;
+  }
+}
+@keyframes appear05 {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 540px) {
+  .calendar-strip small {
+    font-size: 10px;
+  }
+  .calendar-strip {
+    gap: 1px;
+  }
+  .diary-row .entry > svg {
+    display: none;
+  }
+  .diary-row .entry {
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .thumb {
+    width: 38px;
+    height: 42px;
+  }
+  .entry-macros {
+    font-size: 10px;
+  }
+  .diary-row .icon {
+    min-width: 32px;
+    width: 32px;
+    padding: 0;
+  }
+  .analytics .between {
+    flex-wrap: wrap;
+  }
+}
+.week-tiles {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.week-tiles small {
+  font-size: 11px;
+}
+.week-tiles button {
+  font-size: 12px;
+}
+.week-tiles b {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.diary-row .entry span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.diary-row .entry br {
+  display: none;
+}
+@media (max-width: 1090px) {
+  .week-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 390px) {
+  .calendar-strip small {
+    font-size: 9px;
+  }
+  .week-tiles small {
+    font-size: 10px;
+  }
+}

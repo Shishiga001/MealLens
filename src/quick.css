@@ -1,0 +1,122 @@
+.food-picker > .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  overflow: visible;
+}
+.food-picker > .tabs button {
+  min-width: 0;
+  white-space: normal;
+  padding: 6px 3px;
+}
+@media (min-width: 930px) {
+  .library .food-picker > .tabs {
+    display: flex;
+  }
+}
+.repeat-list {
+  display: grid;
+  gap: 6px;
+}
+.repeat-item {
+  background: var(--input);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.repeat-item .row > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.repeat-item .foodinfo b {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.food-picker .food-macro {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.label-basis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.label-basis button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  min-width: 0;
+}
+.label-basis button small {
+  font-weight: 450;
+}
+.label-basis button[aria-pressed='true'],
+.serving-options button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+.serving-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.serving-options button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 36px;
+}
+.serving-options small {
+  margin-right: auto;
+}
+.recipe-resize .between span,
+.repeat-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recipe-resize .between b {
+  white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .food-picker > .tabs button {
+    font-size: 12px;
+  }
+  .food-picker .food,
+  .repeat-item .row {
+    gap: 7px;
+  }
+  .meal .row:has(.mealname) {
+    gap: 4px;
+  }
+  .mealname {
+    gap: 8px;
+  }
+  .meal .row:has(.mealname) > .textbtn {
+    width: 34px;
+    padding: 4px;
+  }
+}
+@media (max-width: 355px) {
+  .food-picker > .tabs button {
+    font-size: 11px;
+  }
+  .mealname b {
+    font-size: 13px;
+  }
+  .repeat-item {
+    padding: 9px;
+  }
+  .repeat-item .row > svg {
+    display: none;
+  }
+}

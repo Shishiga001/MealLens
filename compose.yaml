@@ -1,0 +1,37 @@
+services:
+  nutriq:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: "https://${NUTRIQ_DOMAIN:?Set NUTRIQ_DOMAIN to a public hostname}"
+      SINGLE_PROXY: "1"
+      OFF_CONTACT: "${OFF_CONTACT:?Set OFF_CONTACT to a contact URL}"
+      DB_FILE: /app/.data/${NUTRIQ_DB:-nutriq.sqlite}
+    volumes:
+      - diary:/app/.data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      nutriq:
+        condition: service_healthy
+    environment:
+      NUTRIQ_DOMAIN: "${NUTRIQ_DOMAIN}"
+      NUTRIQ_UPSTREAM: nutriq:4173
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - settings:/config
+volumes:
+  diary:
+  certs:
+  settings:

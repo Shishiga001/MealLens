@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: meallens
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: AI_ENABLED
+        value: "0"

@@ -1,0 +1,213 @@
+.coverage,
+.trend-evidence,
+.pattern-card,
+.after-menu,
+.swap-list,
+.swap-option {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.coverage,
+.week-stat,
+.week-shifts,
+.plan-delta,
+.after-menu {
+  font-variant-numeric: tabular-nums;
+}
+.coverage summary,
+.evidence-table summary {
+  font-weight: 620;
+  cursor: pointer;
+}
+.coverage-extra[open] > summary,
+.evidence-table[open] > summary {
+  margin-bottom: 10px;
+}
+.coverage .coverage-extra {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.compact-coverage {
+  display: block;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+.compact-coverage[open] > :not(summary) {
+  display: block;
+  margin-top: 12px;
+}
+.coverage .nutrient-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.nutrient-row > span:last-of-type {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 58px;
+  text-align: right;
+}
+.nutrient-row > div {
+  grid-column: 1/-1;
+  background: var(--line);
+  border-radius: 8px;
+  display: flex;
+  overflow: hidden;
+  height: 5px;
+}
+.nutrient-row i:first-child,
+.nutrient-legend span:first-child:before {
+  background: var(--blue);
+}
+.nutrient-row i + i,
+.nutrient-legend span:nth-child(2):before {
+  background: var(--fat);
+}
+.nutrient-row + .nutrient-row {
+  margin-top: 3px;
+}
+.coverage-extra .nutrient-row + .nutrient-row,
+.compact-coverage .nutrient-row + .nutrient-row {
+  margin-top: 14px;
+}
+.nutrient-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 12px;
+}
+.nutrient-legend span:before {
+  content: '';
+  height: 8px;
+  width: 8px;
+  background: var(--line);
+  border-radius: 50%;
+}
+.pattern-card,
+.after-menu {
+  background: var(--input);
+  border-radius: 16px;
+  padding: 14px;
+}
+.pattern-card > b:first-child,
+.week-shifts b {
+  color: var(--violet);
+}
+.week-shifts,
+.week-stat,
+.plan-delta {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.week-shifts > div {
+  display: grid;
+  gap: 4px;
+  align-content: space-between;
+}
+.week-shifts small {
+  font-size: 12px;
+}
+.week-stat {
+  grid-template-columns: minmax(85px, 2fr) repeat(3, minmax(0, 1fr));
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+  align-items: center;
+}
+.week-stat b {
+  text-align: right;
+  font-weight: 600;
+}
+.evidence-table small,
+.trend-evidence {
+  display: block;
+  margin-top: 12px;
+}
+.trend-evidence > * + * {
+  display: block;
+  margin-top: 12px;
+}
+.plan-delta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: 13px;
+  color: var(--muted);
+}
+.plan-delta b {
+  color: var(--ink);
+}
+.pantry-match {
+  display: block;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.meal-choice .swap-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 13px;
+  padding: 6px 0;
+  min-height: 34px;
+  margin-top: 5px;
+}
+.swap-list {
+  padding-top: 8px;
+}
+.swap-option {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  gap: 8px;
+}
+.swap-option .summary,
+.after-menu .summary,
+.recipe .summary {
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.swap-option .summary b,
+.after-menu .summary b,
+.recipe .summary b {
+  font-size: 15px;
+}
+.menu .basket label.check {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 440px) {
+  .week-stat,
+  .coverage .nutrient-row {
+    font-size: 12px;
+  }
+  .coverage .nutrient-row {
+    gap: 5px 6px;
+  }
+  .week-shifts b {
+    font-size: 14px;
+  }
+  .menu .meal-choice {
+    padding: 12px;
+  }
+}
+.swap-macros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 6px;
+  color: var(--muted);
+}
+.swap-macros b {
+  color: var(--ink);
+  display: block;
+  font-weight: 620;
+  font-size: 15px;
+}
+.row-macros {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,63 @@
+.device-card {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--input);
+}
+.device-card .row {
+  gap: 9px;
+}
+.device-card .row > b {
+  flex: 1;
+}
+.device-card [role='status'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+.device-card [role='status'] svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.device-card summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.device-card p,
+.draft-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.device-card p:last-child {
+  margin-bottom: 0;
+}
+.draft-status {
+  display: block;
+  margin-top: 8px;
+}
+dialog code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (max-width: 760px) {
+  .shell main {
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  input[type='text'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  dialog[open] {
+    max-height: calc(100dvh - env(safe-area-inset-top) - 6px);
+  }
+}

@@ -1,0 +1,3185 @@
+[
+  {
+    "id": "dish_1550706583",
+    "reference": {
+      "mass": 151,
+      "n": [
+        249.14999999999998,
+        46.81,
+        5.436,
+        0
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1300
+    },
+    "multi": {
+      "mass": 120,
+      "n": [
+        224.4,
+        40.128,
+        5.652,
+        0.612
+      ],
+      "items": [
+        {
+          "description": "fried chicken pieces",
+          "id": "171078",
+          "grams": 120,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2118
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "151"
+      }
+    ],
+    "refined": {
+      "mass": 151,
+      "n": [
+        282.37,
+        50.4944,
+        7.112100000000001,
+        0.7701
+      ],
+      "items": [
+        {
+          "description": "fried chicken pieces",
+          "id": "171078",
+          "grams": 151,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 1395
+    }
+  },
+  {
+    "id": "dish_1550706448",
+    "reference": {
+      "mass": 85,
+      "n": [
+        8.5,
+        0.85,
+        0,
+        1.7
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1369
+    },
+    "multi": {
+      "mass": 50,
+      "n": [
+        7.5,
+        0.325,
+        0.055,
+        1.815
+      ],
+      "items": [
+        {
+          "description": "sliced cucumber",
+          "id": "168409",
+          "grams": 50,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 2161
+    },
+    "answers": [],
+    "refined": {
+      "mass": 50,
+      "n": [
+        7.5,
+        0.325,
+        0.055,
+        1.815
+      ],
+      "items": [
+        {
+          "description": "sliced cucumber",
+          "id": "168409",
+          "grams": 50,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 2161
+    }
+  },
+  {
+    "id": "dish_1550705786",
+    "reference": {
+      "mass": 63,
+      "n": [
+        382.41,
+        12.600000000000001,
+        34.02,
+        13.229999999999999
+      ]
+    },
+    "single": {
+      "mass": 90,
+      "n": null,
+      "items": [
+        {
+          "description": "walnut",
+          "id": "170187",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "pecan",
+          "grams": 25,
+          "clarity": "low"
+        },
+        {
+          "description": "cashew",
+          "grams": 20,
+          "clarity": "low"
+        },
+        {
+          "description": "almond",
+          "id": "170567",
+          "grams": 15,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2776
+    },
+    "multi": {
+      "mass": 50,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed nuts",
+          "grams": 50,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "mixed nuts"
+        }
+      ],
+      "ms": 2132
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      }
+    ],
+    "refined": {
+      "mass": 50,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed nuts",
+          "grams": 50,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1276
+    }
+  },
+  {
+    "id": "dish_1550705477",
+    "reference": {
+      "mass": 189,
+      "n": [
+        203.5,
+        15.14,
+        7.449999999999999,
+        17.8
+      ]
+    },
+    "single": {
+      "mass": 330,
+      "n": null,
+      "items": [
+        {
+          "description": "Beef medallion, medium-rare, garnished with herb",
+          "grams": 150,
+          "clarity": "low"
+        },
+        {
+          "description": "Roasted potato chunks",
+          "id": "170093",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "Cucumber slices",
+          "id": "168409",
+          "grams": 60,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "Beef medallion, medium-rare, garnished with herb"
+        },
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2766
+    },
+    "multi": {
+      "mass": 260,
+      "n": null,
+      "items": [
+        {
+          "description": "sliced medium-rare beef",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "roasted potato chunks",
+          "id": "170093",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "sliced cucumber",
+          "id": "168409",
+          "grams": 40,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "sliced medium-rare beef"
+        },
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3134
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "189"
+      }
+    ],
+    "refined": {
+      "mass": 189,
+      "n": null,
+      "items": [
+        {
+          "description": "sliced medium-rare beef",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "roasted potato chunks",
+          "id": "170093",
+          "grams": 60,
+          "clarity": "low"
+        },
+        {
+          "description": "sliced cucumber",
+          "id": "168409",
+          "grams": 29,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 2330
+    }
+  },
+  {
+    "id": "dish_1550705288",
+    "reference": {
+      "mass": 100,
+      "n": [
+        77,
+        2,
+        0.1,
+        17
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 888
+    },
+    "multi": {
+      "mass": 100,
+      "n": [
+        93,
+        2.5,
+        0.13,
+        21.15
+      ],
+      "items": [
+        {
+          "description": "roasted potato pieces",
+          "id": "170093",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2623
+    },
+    "answers": [
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "100"
+      }
+    ],
+    "refined": {
+      "mass": 100,
+      "n": [
+        93,
+        2.5,
+        0.13,
+        21.15
+      ],
+      "items": [
+        {
+          "description": "roasted potato pieces",
+          "id": "170093",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1420
+    }
+  },
+  {
+    "id": "dish_1550704903",
+    "reference": {
+      "mass": 76,
+      "n": [
+        30.400000000000002,
+        1.52,
+        0.152,
+        6.84
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1361
+    },
+    "multi": {
+      "mass": 50,
+      "n": [
+        11.899999999999999,
+        0.47,
+        0.115,
+        2.7660000000000005
+      ],
+      "items": [
+        {
+          "description": "chopped red bell pepper",
+          "id": "170108",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "chopped green bell pepper",
+          "id": "170427",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "chopped yellow bell pepper",
+          "id": "169383",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 3125
+    },
+    "answers": [],
+    "refined": {
+      "mass": 50,
+      "n": [
+        11.899999999999999,
+        0.47,
+        0.115,
+        2.7660000000000005
+      ],
+      "items": [
+        {
+          "description": "chopped red bell pepper",
+          "id": "170108",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "chopped green bell pepper",
+          "id": "170427",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "chopped yellow bell pepper",
+          "id": "169383",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 3125
+    }
+  },
+  {
+    "id": "dish_1550705888",
+    "reference": {
+      "mass": 93,
+      "n": [
+        71.61,
+        1.86,
+        0.093,
+        15.81
+      ]
+    },
+    "single": {
+      "mass": 120,
+      "n": [
+        111.6,
+        3,
+        0.15600000000000003,
+        25.38
+      ],
+      "items": [
+        {
+          "description": "roasted potato pieces",
+          "id": "170093",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 1878
+    },
+    "multi": {
+      "mass": 100,
+      "n": [
+        93,
+        2.5,
+        0.13,
+        21.15
+      ],
+      "items": [
+        {
+          "description": "roasted potato pieces",
+          "id": "170093",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2183
+    },
+    "answers": [
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "93"
+      }
+    ],
+    "refined": {
+      "mass": 93,
+      "n": [
+        86.49,
+        2.325,
+        0.1209,
+        19.6695
+      ],
+      "items": [
+        {
+          "description": "roasted potato pieces",
+          "id": "170093",
+          "grams": 93,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1426
+    }
+  },
+  {
+    "id": "dish_1550705370",
+    "reference": {
+      "mass": 49,
+      "n": [
+        122.5,
+        12.74,
+        7.35,
+        0
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1197
+    },
+    "multi": {
+      "mass": 125,
+      "n": null,
+      "items": [
+        {
+          "description": "sliced cooked beef",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "green garnish",
+          "grams": 5,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "sliced cooked beef"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2799
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "49"
+      }
+    ],
+    "refined": {
+      "mass": 49,
+      "n": null,
+      "items": [
+        {
+          "description": "sliced cooked beef",
+          "grams": 49,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1666
+    }
+  },
+  {
+    "id": "dish_1550707850",
+    "reference": {
+      "mass": 43,
+      "n": [
+        17.2,
+        0.86,
+        0.08600000000000001,
+        3.8699999999999997
+      ]
+    },
+    "single": {
+      "mass": 75,
+      "n": [
+        17.5,
+        0.698,
+        0.17049999999999998,
+        4.0649999999999995
+      ],
+      "items": [
+        {
+          "description": "sliced red bell pepper",
+          "id": "170108",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "sliced green bell pepper",
+          "id": "170427",
+          "grams": 35,
+          "clarity": "medium"
+        },
+        {
+          "description": "sliced yellow bell pepper",
+          "id": "169383",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2421
+    },
+    "multi": {
+      "mass": 45,
+      "n": [
+        10.600000000000001,
+        0.4205,
+        0.1,
+        2.4645
+      ],
+      "items": [
+        {
+          "description": "sliced red bell pepper",
+          "id": "170108",
+          "grams": 15,
+          "clarity": "medium"
+        },
+        {
+          "description": "sliced green bell pepper",
+          "id": "170427",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "sliced yellow bell pepper",
+          "id": "169383",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 3144
+    },
+    "answers": [],
+    "refined": {
+      "mass": 45,
+      "n": [
+        10.600000000000001,
+        0.4205,
+        0.1,
+        2.4645
+      ],
+      "items": [
+        {
+          "description": "sliced red bell pepper",
+          "id": "170108",
+          "grams": 15,
+          "clarity": "medium"
+        },
+        {
+          "description": "sliced green bell pepper",
+          "id": "170427",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "sliced yellow bell pepper",
+          "id": "169383",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 3144
+    }
+  },
+  {
+    "id": "dish_1550707756",
+    "reference": {
+      "mass": 35,
+      "n": [
+        87.5,
+        9.1,
+        5.25,
+        0
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1354
+    },
+    "multi": {
+      "mass": 100,
+      "n": null,
+      "items": [
+        {
+          "description": "cooked meat",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "cooked meat"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2298
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "35"
+      }
+    ],
+    "refined": {
+      "mass": 35,
+      "n": null,
+      "items": [
+        {
+          "description": "cooked meat",
+          "grams": 35,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1465
+    }
+  },
+  {
+    "id": "dish_1550770265",
+    "reference": {
+      "mass": 61,
+      "n": [
+        20.740000000000002,
+        0.427,
+        0.427,
+        4.148000000000001
+      ]
+    },
+    "single": {
+      "mass": 102,
+      "n": [
+        18.36,
+        0.8976000000000001,
+        0.20400000000000001,
+        3.9678000000000004
+      ],
+      "items": [
+        {
+          "description": "cherry tomato",
+          "id": "170457",
+          "grams": 102,
+          "clarity": "medium",
+          "count": 6
+        }
+      ],
+      "questions": [],
+      "ms": 1556
+    },
+    "multi": {
+      "mass": 102,
+      "n": [
+        18.36,
+        0.8976000000000001,
+        0.20400000000000001,
+        3.9678000000000004
+      ],
+      "items": [
+        {
+          "description": "cherry tomatoes",
+          "id": "170457",
+          "grams": 102,
+          "clarity": "medium",
+          "count": 6
+        }
+      ],
+      "questions": [],
+      "ms": 2112
+    },
+    "answers": [],
+    "refined": {
+      "mass": 102,
+      "n": [
+        18.36,
+        0.8976000000000001,
+        0.20400000000000001,
+        3.9678000000000004
+      ],
+      "items": [
+        {
+          "description": "cherry tomatoes",
+          "id": "170457",
+          "grams": 102,
+          "clarity": "medium",
+          "count": 6
+        }
+      ],
+      "questions": [],
+      "ms": 2112
+    }
+  },
+  {
+    "id": "dish_1550770222",
+    "reference": {
+      "mass": 64,
+      "n": [
+        22.4,
+        1.536,
+        0.256,
+        4.48
+      ]
+    },
+    "single": {
+      "mass": 120,
+      "n": [
+        42,
+        2.856,
+        0.49199999999999994,
+        8.616
+      ],
+      "items": [
+        {
+          "description": "broccoli",
+          "id": "169967",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 1697
+    },
+    "multi": {
+      "mass": 120,
+      "n": [
+        42,
+        2.856,
+        0.49199999999999994,
+        8.616
+      ],
+      "items": [
+        {
+          "description": "broccoli",
+          "id": "169967",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2391
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "64"
+      }
+    ],
+    "refined": {
+      "mass": 64,
+      "n": [
+        22.4,
+        1.5231999999999999,
+        0.26239999999999997,
+        4.5952
+      ],
+      "items": [
+        {
+          "description": "broccoli",
+          "id": "169967",
+          "grams": 64,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1489
+    }
+  },
+  {
+    "id": "dish_1550777025",
+    "reference": {
+      "mass": 61,
+      "n": [
+        54.29,
+        0.6709999999999999,
+        0.183,
+        14.030000000000001
+      ]
+    },
+    "single": {
+      "mass": 100,
+      "n": [
+        89,
+        1.09,
+        0.33,
+        22.84
+      ],
+      "items": [
+        {
+          "description": "banana slices",
+          "id": "173944",
+          "grams": 100,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 1775
+    },
+    "multi": {
+      "mass": 100,
+      "n": [
+        89,
+        1.09,
+        0.33,
+        22.84
+      ],
+      "items": [
+        {
+          "description": "banana slices",
+          "id": "173944",
+          "grams": 100,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2278
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "61"
+      }
+    ],
+    "refined": {
+      "mass": 61,
+      "n": [
+        54.29,
+        0.6649,
+        0.20130000000000003,
+        13.9324
+      ],
+      "items": [
+        {
+          "description": "banana slices",
+          "id": "173944",
+          "grams": 61,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 1482
+    }
+  },
+  {
+    "id": "dish_1550777124",
+    "reference": {
+      "mass": 53,
+      "n": [
+        5.300000000000001,
+        0.53,
+        0,
+        1.06
+      ]
+    },
+    "single": {
+      "mass": 50,
+      "n": [
+        7.5,
+        0.325,
+        0.055,
+        1.815
+      ],
+      "items": [
+        {
+          "description": "chopped cucumber",
+          "id": "168409",
+          "grams": 50,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 1778
+    },
+    "multi": {
+      "mass": 30,
+      "n": [
+        4.5,
+        0.195,
+        0.033,
+        1.089
+      ],
+      "items": [
+        {
+          "description": "chopped cucumber",
+          "id": "168409",
+          "grams": 30,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 2167
+    },
+    "answers": [],
+    "refined": {
+      "mass": 30,
+      "n": [
+        4.5,
+        0.195,
+        0.033,
+        1.089
+      ],
+      "items": [
+        {
+          "description": "chopped cucumber",
+          "id": "168409",
+          "grams": 30,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [],
+      "ms": 2167
+    }
+  },
+  {
+    "id": "dish_1550778535",
+    "reference": {
+      "mass": 10,
+      "n": [
+        53.6,
+        0.7000000000000001,
+        3.5,
+        5.300000000000001
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1352
+    },
+    "multi": {
+      "mass": 30,
+      "n": null,
+      "items": [
+        {
+          "description": "tortilla chips",
+          "grams": 30,
+          "clarity": "low"
+        }
+      ],
+      "questions": [],
+      "ms": 2181
+    },
+    "answers": [],
+    "refined": {
+      "mass": 30,
+      "n": null,
+      "items": [
+        {
+          "description": "tortilla chips",
+          "grams": 30,
+          "clarity": "low"
+        }
+      ],
+      "questions": [],
+      "ms": 2181
+    }
+  },
+  {
+    "id": "dish_1550778583",
+    "reference": {
+      "mass": 88,
+      "n": [
+        67.76,
+        1.76,
+        0.088,
+        14.96
+      ]
+    },
+    "single": {
+      "mass": 120,
+      "n": [
+        111.6,
+        3,
+        0.15600000000000003,
+        25.38
+      ],
+      "items": [
+        {
+          "description": "roasted potato, seasoned",
+          "id": "170093",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 1936
+    },
+    "multi": {
+      "mass": 120,
+      "n": [
+        111.6,
+        3,
+        0.15600000000000003,
+        25.38
+      ],
+      "items": [
+        {
+          "description": "roasted potato chunks",
+          "id": "170093",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2483
+    },
+    "answers": [
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "88"
+      }
+    ],
+    "refined": {
+      "mass": 88,
+      "n": [
+        81.84,
+        2.2,
+        0.11440000000000002,
+        18.612
+      ],
+      "items": [
+        {
+          "description": "roasted potato pieces",
+          "id": "170093",
+          "grams": 88,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1406
+    }
+  },
+  {
+    "id": "dish_1562009894",
+    "reference": {
+      "mass": 200,
+      "n": [
+        244.80722328500002,
+        5.628496683,
+        12.012503097,
+        29.885565988
+      ]
+    },
+    "single": {
+      "mass": 355,
+      "n": null,
+      "items": [
+        {
+          "description": "brown rice",
+          "id": "169704",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "mixed salad",
+          "grams": 150,
+          "clarity": "low"
+        },
+        {
+          "description": "lettuce",
+          "id": "169249",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "chickpeas",
+          "id": "173757",
+          "grams": 25,
+          "clarity": "medium"
+        },
+        {
+          "description": "diced apple",
+          "id": "171688",
+          "grams": 15,
+          "clarity": "medium"
+        },
+        {
+          "description": "shredded carrots",
+          "id": "170393",
+          "grams": 10,
+          "clarity": "medium"
+        },
+        {
+          "description": "crumbled cheese",
+          "grams": 5,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "mixed salad"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4780
+    },
+    "multi": {
+      "mass": 200,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed salad",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "brown rice",
+          "id": "169704",
+          "grams": 80,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "mixed salad"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2836
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "200"
+      }
+    ],
+    "refined": {
+      "mass": 200,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed salad",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "brown rice",
+          "id": "169704",
+          "grams": 80,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 1954
+    }
+  },
+  {
+    "id": "dish_1562099102",
+    "reference": {
+      "mass": 127,
+      "n": [
+        210.06502156599998,
+        16.903834571,
+        8.221771289000001,
+        16.309810257000002
+      ]
+    },
+    "single": {
+      "mass": 240,
+      "n": null,
+      "items": [
+        {
+          "description": "chicken drumstick, roasted",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "flatbread, toasted",
+          "id": "172689",
+          "grams": 40,
+          "clarity": "medium"
+        },
+        {
+          "description": "carrot, roasted",
+          "id": "170394",
+          "grams": 80,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "poultry"
+        },
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2820
+    },
+    "multi": {
+      "mass": 210,
+      "n": null,
+      "items": [
+        {
+          "description": "roasted chicken leg",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "roasted carrot slices",
+          "id": "170394",
+          "grams": 60,
+          "clarity": "medium"
+        },
+        {
+          "description": "flatbread",
+          "grams": 30,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3023
+    },
+    "answers": [
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "127"
+      }
+    ],
+    "refined": {
+      "mass": 127.00000000000001,
+      "n": null,
+      "items": [
+        {
+          "description": "roasted chicken leg",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "roasted carrot slices",
+          "id": "170394",
+          "grams": 40,
+          "clarity": "medium"
+        },
+        {
+          "description": "flatbread",
+          "grams": 20,
+          "clarity": "low"
+        }
+      ],
+      "ms": 2269
+    }
+  },
+  {
+    "id": "dish_1562172600",
+    "reference": {
+      "mass": 370,
+      "n": [
+        263.6,
+        30.68,
+        6.0200000000000005,
+        16.43
+      ]
+    },
+    "single": {
+      "mass": 200,
+      "n": [
+        230.8,
+        10.992,
+        8.940000000000001,
+        26.668
+      ],
+      "items": [
+        {
+          "description": "Roasted potato chunks",
+          "id": "170093",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "Scrambled egg pieces",
+          "id": "172187",
+          "grams": 80,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2078
+    },
+    "multi": {
+      "mass": 220,
+      "n": null,
+      "items": [
+        {
+          "description": "scrambled eggs",
+          "id": "172187",
+          "grams": 120,
+          "clarity": "high"
+        },
+        {
+          "description": "fried plantains",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "fried plantains"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3008
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "370"
+      }
+    ],
+    "refined": {
+      "mass": 370,
+      "n": null,
+      "items": [
+        {
+          "description": "scrambled eggs",
+          "id": "172187",
+          "grams": 200,
+          "clarity": "high"
+        },
+        {
+          "description": "fried plantains",
+          "grams": 170,
+          "clarity": "low"
+        }
+      ],
+      "ms": 2237
+    }
+  },
+  {
+    "id": "dish_1562617972",
+    "reference": {
+      "mass": 203.00000699999998,
+      "n": [
+        273.961245432,
+        8.877822436999999,
+        16.621315229,
+        25.214352148
+      ]
+    },
+    "single": {
+      "mass": 257,
+      "n": null,
+      "items": [
+        {
+          "description": "broccoli florets",
+          "id": "169967",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "spinach leaves",
+          "id": "168462",
+          "grams": 80,
+          "clarity": "medium"
+        },
+        {
+          "description": "cherry tomato",
+          "id": "170457",
+          "grams": 17,
+          "clarity": "medium",
+          "count": 1
+        },
+        {
+          "description": "red cabbage or beet slice",
+          "grams": 10,
+          "clarity": "low"
+        },
+        {
+          "description": "yellow bell pepper slice",
+          "id": "169383",
+          "grams": 5,
+          "clarity": "medium"
+        },
+        {
+          "description": "red onion slice",
+          "id": "170000",
+          "grams": 5,
+          "clarity": "medium"
+        },
+        {
+          "description": "cucumber slice",
+          "id": "168409",
+          "grams": 5,
+          "clarity": "medium"
+        },
+        {
+          "description": "carrot slice",
+          "id": "170393",
+          "grams": 5,
+          "clarity": "medium"
+        },
+        {
+          "description": "red pepper slice",
+          "grams": 5,
+          "clarity": "low"
+        },
+        {
+          "description": "green bell pepper slice",
+          "id": "170427",
+          "grams": 5,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 6619
+    },
+    "multi": {
+      "mass": 187,
+      "n": [
+        55.459999999999994,
+        3.8236,
+        0.689,
+        10.581299999999999
+      ],
+      "items": [
+        {
+          "description": "broccoli florets",
+          "id": "169967",
+          "grams": 60,
+          "clarity": "medium"
+        },
+        {
+          "description": "cherry tomato",
+          "id": "170457",
+          "grams": 17,
+          "clarity": "medium",
+          "count": 1
+        },
+        {
+          "description": "chickpeas",
+          "id": "173757",
+          "grams": 10,
+          "clarity": "medium"
+        },
+        {
+          "description": "mixed greens",
+          "id": "169249",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4077
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "203"
+      }
+    ],
+    "refined": {
+      "mass": 203,
+      "n": null,
+      "items": [
+        {
+          "description": "broccoli florets",
+          "id": "169967",
+          "grams": 60,
+          "clarity": "medium"
+        },
+        {
+          "description": "mixed greens salad",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "cherry tomatoes",
+          "id": "170457",
+          "grams": 17,
+          "clarity": "medium",
+          "count": 1
+        },
+        {
+          "description": "chickpeas",
+          "id": "173757",
+          "grams": 15,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 2750
+    }
+  },
+  {
+    "id": "dish_1562617939",
+    "reference": {
+      "mass": 133.000003,
+      "n": [
+        234.96611421199998,
+        7.238797972999999,
+        14.640826485,
+        20.433864128
+      ]
+    },
+    "single": {
+      "mass": 227,
+      "n": null,
+      "items": [
+        {
+          "description": "spinach leaves",
+          "id": "168462",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "red leafy vegetables",
+          "grams": 80,
+          "clarity": "low"
+        },
+        {
+          "description": "cherry tomatoes",
+          "id": "170457",
+          "grams": 17,
+          "clarity": "medium",
+          "count": 1
+        },
+        {
+          "description": "yellow seeds",
+          "grams": 10,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "red leafy vegetables"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3184
+    },
+    "multi": {
+      "mass": 147,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed greens salad",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "cherry tomato",
+          "id": "170457",
+          "grams": 17,
+          "clarity": "medium",
+          "count": 1
+        },
+        {
+          "description": "chickpea",
+          "id": "173757",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "mixed greens salad"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3193
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "133"
+      }
+    ],
+    "refined": {
+      "mass": 133,
+      "n": [
+        36.129,
+        2.51086,
+        0.4646,
+        6.576410000000001
+      ],
+      "items": [
+        {
+          "description": "mixed greens",
+          "id": "169249",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "cherry tomato",
+          "id": "170457",
+          "grams": 17,
+          "clarity": "medium",
+          "count": 1
+        },
+        {
+          "description": "chickpea",
+          "id": "173757",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 2255
+    }
+  },
+  {
+    "id": "dish_1562618000",
+    "reference": {
+      "mass": 448.000006,
+      "n": [
+        685.993865094,
+        59.159678581,
+        36.103983315,
+        30.821440999
+      ]
+    },
+    "single": {
+      "mass": 215,
+      "n": null,
+      "items": [
+        {
+          "description": "broccoli florets",
+          "id": "169967",
+          "grams": 40,
+          "clarity": "medium"
+        },
+        {
+          "description": "chicken pieces",
+          "grams": 60,
+          "clarity": "low"
+        },
+        {
+          "description": "spinach leaves",
+          "id": "168462",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "rice",
+          "id": "169757",
+          "grams": 50,
+          "clarity": "low"
+        },
+        {
+          "description": "arugula leaves",
+          "id": "169387",
+          "grams": 25,
+          "clarity": "medium"
+        },
+        {
+          "description": "bacon strips",
+          "id": "168322",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "poultry"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4206
+    },
+    "multi": {
+      "mass": 290,
+      "n": null,
+      "items": [
+        {
+          "description": "chopped chicken",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "rice",
+          "id": "169757",
+          "grams": 50,
+          "clarity": "low"
+        },
+        {
+          "description": "broccoli",
+          "id": "169967",
+          "grams": 30,
+          "clarity": "low"
+        },
+        {
+          "description": "leafy greens",
+          "id": "169249",
+          "grams": 100,
+          "clarity": "medium"
+        },
+        {
+          "description": "red vegetable",
+          "grams": 10,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "poultry"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3964
+    },
+    "answers": [
+      {
+        "kind": "poultry",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "448"
+      }
+    ],
+    "refined": {
+      "mass": 448,
+      "n": null,
+      "items": [
+        {
+          "description": "chopped chicken",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "rice",
+          "id": "169757",
+          "grams": 80,
+          "clarity": "low"
+        },
+        {
+          "description": "broccoli",
+          "id": "169967",
+          "grams": 60,
+          "clarity": "low"
+        },
+        {
+          "description": "leafy greens",
+          "id": "169249",
+          "grams": 100,
+          "clarity": "medium"
+        },
+        {
+          "description": "cherry tomato",
+          "id": "170457",
+          "grams": 10,
+          "clarity": "medium"
+        },
+        {
+          "description": "chickpea",
+          "id": "173757",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 3742
+    }
+  },
+  {
+    "id": "dish_1562700524",
+    "reference": {
+      "mass": 174.000002,
+      "n": [
+        89.108777454,
+        3.107222307,
+        5.059611617000001,
+        10.023355136
+      ]
+    },
+    "single": {
+      "mass": 220,
+      "n": null,
+      "items": [
+        {
+          "description": "roasted cauliflower florets",
+          "id": "170397",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "green leafy salad",
+          "grams": 80,
+          "clarity": "low"
+        },
+        {
+          "description": "slice of fruit",
+          "grams": 20,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "green leafy salad"
+        },
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2761
+    },
+    "multi": {
+      "mass": 529,
+      "n": null,
+      "items": [
+        {
+          "description": "cauliflower",
+          "id": "170397",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "arugula",
+          "id": "169387",
+          "grams": 40,
+          "clarity": "high"
+        },
+        {
+          "description": "apple slice",
+          "id": "171688",
+          "grams": 364,
+          "clarity": "medium",
+          "count": 2
+        },
+        {
+          "description": "nut",
+          "grams": 5,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3854
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "174"
+      }
+    ],
+    "refined": {
+      "mass": 174,
+      "n": null,
+      "items": [
+        {
+          "description": "arugula",
+          "id": "169387",
+          "grams": 40,
+          "clarity": "high"
+        },
+        {
+          "description": "apple slice",
+          "id": "171688",
+          "grams": 10,
+          "clarity": "medium"
+        },
+        {
+          "description": "nut",
+          "grams": 5,
+          "clarity": "low"
+        },
+        {
+          "description": "cauliflower",
+          "id": "170397",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "ms": 2664
+    }
+  },
+  {
+    "id": "dish_1562703382",
+    "reference": {
+      "mass": 145,
+      "n": [
+        203.87,
+        6.989,
+        5.8870000000000005,
+        31.32
+      ]
+    },
+    "single": {
+      "mass": 195.2,
+      "n": null,
+      "items": [
+        {
+          "description": "pizza slice",
+          "grams": 150,
+          "clarity": "low"
+        },
+        {
+          "description": "raspberries",
+          "id": "167755",
+          "grams": 15.2,
+          "clarity": "high",
+          "count": 8
+        },
+        {
+          "description": "blackberries",
+          "id": "173946",
+          "grams": 30,
+          "clarity": "high"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "pizza slice"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2768
+    },
+    "multi": {
+      "mass": 184.5,
+      "n": null,
+      "items": [
+        {
+          "description": "pizza slice",
+          "grams": 150,
+          "clarity": "low"
+        },
+        {
+          "description": "raspberry",
+          "id": "167755",
+          "grams": 9.5,
+          "clarity": "medium",
+          "count": 5
+        },
+        {
+          "description": "blackberry",
+          "id": "173946",
+          "grams": 25,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "pizza slice"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3069
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "145"
+      }
+    ],
+    "refined": {
+      "mass": 145,
+      "n": null,
+      "items": [
+        {
+          "description": "pizza slice",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "raspberry",
+          "id": "167755",
+          "grams": 11.4,
+          "clarity": "medium",
+          "count": 6
+        },
+        {
+          "description": "blackberry",
+          "id": "173946",
+          "grams": 15,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 2514
+    }
+  },
+  {
+    "id": "dish_1562774099",
+    "reference": {
+      "mass": 39.999997,
+      "n": [
+        51.993542790999996,
+        1.27999987,
+        2.787096498,
+        6.156128324
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1248
+    },
+    "multi": {
+      "mass": 100,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed greens salad",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "mixed greens salad"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2361
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "40"
+      }
+    ],
+    "refined": {
+      "mass": 40,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed greens salad",
+          "grams": 40,
+          "clarity": "low"
+        }
+      ],
+      "ms": 1475
+    }
+  },
+  {
+    "id": "dish_1562776428",
+    "reference": {
+      "mass": 65.999999,
+      "n": [
+        33.69977411,
+        2.209741686,
+        0.844442309,
+        5.8525682429999994
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 1332
+    },
+    "multi": {
+      "mass": 120,
+      "n": [
+        43.2,
+        3.06,
+        0.6,
+        8.52
+      ],
+      "items": [
+        {
+          "description": "roasted Brussels sprouts",
+          "id": "169971",
+          "grams": 120,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2407
+    },
+    "answers": [
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "66"
+      }
+    ],
+    "refined": {
+      "mass": 66,
+      "n": [
+        23.76,
+        1.6829999999999998,
+        0.33,
+        4.686
+      ],
+      "items": [
+        {
+          "description": "roasted Brussels sprouts",
+          "id": "169971",
+          "grams": 66,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 1406
+    }
+  },
+  {
+    "id": "dish_1562776465",
+    "reference": {
+      "mass": 212.000001,
+      "n": [
+        173.43246171,
+        3.634131946,
+        4.405418309000001,
+        31.491592923
+      ]
+    },
+    "single": {
+      "mass": 270,
+      "n": [
+        182.7,
+        6.8100000000000005,
+        0.7949999999999999,
+        40.245000000000005
+      ],
+      "items": [
+        {
+          "description": "roasted Brussels sprouts",
+          "id": "169971",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "roasted potato",
+          "id": "170093",
+          "grams": 150,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2342
+    },
+    "multi": {
+      "mass": 200,
+      "n": null,
+      "items": [
+        {
+          "description": "Roasted potatoes, cut into cubes, with golden-brown, slightly焦ed",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "Roasted Brussels sprouts, charred at the edges, with green and b",
+          "grams": 80,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "Roasted potatoes, cut into cubes, with golden-brown, slightly焦ed"
+        },
+        {
+          "kind": "oil"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3185
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "oil",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "212"
+      }
+    ],
+    "refined": {
+      "mass": 212,
+      "n": null,
+      "items": [
+        {
+          "description": "Roasted potatoes, cut into cubes, with golden-brown, slightly焦ed",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "Roasted Brussels sprouts, charred at the edges, with green and b",
+          "grams": 92,
+          "clarity": "low"
+        }
+      ],
+      "ms": 2167
+    }
+  },
+  {
+    "id": "dish_1562788536",
+    "reference": {
+      "mass": 190,
+      "n": [
+        245.132,
+        5.398,
+        6.609999999999999,
+        44.752
+      ]
+    },
+    "single": {
+      "mass": 270,
+      "n": null,
+      "items": [
+        {
+          "description": "Corn on the cob, cut into two halves",
+          "id": "169999",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "Brown rice mixed with greens and vegetables",
+          "grams": 100,
+          "clarity": "low"
+        },
+        {
+          "description": "Red bell pepper slice",
+          "id": "170108",
+          "grams": 15,
+          "clarity": "medium"
+        },
+        {
+          "description": "Green leafy vegetable (arugula)",
+          "id": "169387",
+          "grams": 20,
+          "clarity": "medium"
+        },
+        {
+          "description": "Small white round object (possibly a pearl onion or garlic clove",
+          "grams": 5,
+          "clarity": "low"
+        },
+        {
+          "description": "Yellow fruit slice (possibly pineapple)",
+          "id": "169124",
+          "grams": 10,
+          "clarity": "medium"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "Brown rice mixed with greens and vegetables"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4163
+    },
+    "multi": {
+      "mass": 150,
+      "n": null,
+      "items": [
+        {
+          "description": "brown rice",
+          "id": "169704",
+          "grams": 60,
+          "clarity": "medium"
+        },
+        {
+          "description": "arugula",
+          "id": "169387",
+          "grams": 15,
+          "clarity": "high"
+        },
+        {
+          "description": "carrot",
+          "id": "170393",
+          "grams": 20,
+          "clarity": "high"
+        },
+        {
+          "description": "yellow squash",
+          "grams": 10,
+          "clarity": "low"
+        },
+        {
+          "description": "corn",
+          "id": "169999",
+          "grams": 40,
+          "clarity": "medium"
+        },
+        {
+          "description": "cashew",
+          "grams": 5,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4766
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "190"
+      }
+    ],
+    "refined": {
+      "mass": 189.99999999999997,
+      "n": null,
+      "items": [
+        {
+          "description": "brown rice",
+          "id": "169704",
+          "grams": 80,
+          "clarity": "medium"
+        },
+        {
+          "description": "arugula",
+          "id": "169387",
+          "grams": 20,
+          "clarity": "high"
+        },
+        {
+          "description": "carrot",
+          "id": "170393",
+          "grams": 15,
+          "clarity": "high"
+        },
+        {
+          "description": "yellow squash or potato",
+          "grams": 10,
+          "clarity": "low"
+        },
+        {
+          "description": "corn",
+          "id": "169999",
+          "grams": 40,
+          "clarity": "medium"
+        },
+        {
+          "description": "cashew",
+          "grams": 5,
+          "clarity": "low"
+        }
+      ],
+      "ms": 3277
+    }
+  },
+  {
+    "id": "dish_1562790775",
+    "reference": {
+      "mass": 40,
+      "n": [
+        75.686304344,
+        0.39418178000000004,
+        7.803151740000001,
+        1.519515004
+      ]
+    },
+    "single": {
+      "mass": 0,
+      "n": null,
+      "items": [],
+      "questions": [
+        {
+          "kind": "view",
+          "angle": "above"
+        }
+      ],
+      "ms": 912
+    },
+    "multi": {
+      "mass": 120,
+      "n": [
+        57.8,
+        3.886,
+        2.9095000000000004,
+        6.2395000000000005
+      ],
+      "items": [
+        {
+          "description": "spinach leaves",
+          "id": "168462",
+          "grams": 100,
+          "clarity": "medium"
+        },
+        {
+          "description": "thin carrot ribbons",
+          "id": "170393",
+          "grams": 15,
+          "clarity": "medium"
+        },
+        {
+          "description": "sesame seeds",
+          "id": "170150",
+          "grams": 5,
+          "clarity": "high"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3000
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "40"
+      }
+    ],
+    "refined": {
+      "mass": 40,
+      "n": [
+        37.599999999999994,
+        1.791,
+        2.6125000000000003,
+        2.7405
+      ],
+      "items": [
+        {
+          "description": "spinach leaves",
+          "id": "168462",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "carrot ribbons",
+          "id": "170393",
+          "grams": 5,
+          "clarity": "medium"
+        },
+        {
+          "description": "sesame seeds",
+          "id": "170150",
+          "grams": 5,
+          "clarity": "high"
+        }
+      ],
+      "ms": 2172
+    }
+  },
+  {
+    "id": "dish_1562790824",
+    "reference": {
+      "mass": 367.999997,
+      "n": [
+        437.0716909808,
+        49.8599190422,
+        49.829514925000005,
+        19.273878776
+      ]
+    },
+    "single": {
+      "mass": 120,
+      "n": null,
+      "items": [
+        {
+          "description": "mixed grain salad with greens and protein",
+          "grams": 120,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "mixed grain salad with greens and protein"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 1850
+    },
+    "multi": {
+      "mass": 200,
+      "n": null,
+      "items": [
+        {
+          "description": "cooked barley",
+          "grams": 80,
+          "clarity": "low"
+        },
+        {
+          "description": "spinach",
+          "id": "168462",
+          "grams": 50,
+          "clarity": "high"
+        },
+        {
+          "description": "carrot",
+          "id": "170393",
+          "grams": 10,
+          "clarity": "high"
+        },
+        {
+          "description": "chicken",
+          "id": "171477",
+          "grams": 60,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "poultry"
+        },
+        {
+          "kind": "ingredients",
+          "subject": "cooked barley"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3545
+    },
+    "answers": [
+      {
+        "kind": "poultry",
+        "value": "?"
+      },
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "368"
+      }
+    ],
+    "refined": {
+      "mass": 368,
+      "n": null,
+      "items": [
+        {
+          "description": "Farro",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "Spinach",
+          "id": "168462",
+          "grams": 80,
+          "clarity": "high"
+        },
+        {
+          "description": "Carrot",
+          "id": "170393",
+          "grams": 30,
+          "clarity": "high"
+        },
+        {
+          "description": "Chicken or fish",
+          "grams": 100,
+          "clarity": "low"
+        }
+      ],
+      "ms": 2655
+    }
+  },
+  {
+    "id": "dish_1562790855",
+    "reference": {
+      "mass": 506.99999299999996,
+      "n": [
+        739.3764747168,
+        78.4316640412,
+        67.88484576300002,
+        23.783417669000002
+      ]
+    },
+    "single": {
+      "mass": 280,
+      "n": null,
+      "items": [
+        {
+          "description": "chicken breast, sliced, with visible meat and skin, mixed with a",
+          "grams": 120,
+          "clarity": "low"
+        },
+        {
+          "description": "grains, possibly farro or quinoa, mixed with greens",
+          "grams": 80,
+          "clarity": "low"
+        },
+        {
+          "description": "leafy greens, possibly spinach or kale, mixed with grains",
+          "grams": 50,
+          "clarity": "low"
+        },
+        {
+          "description": "small, brown, textured pieces, possibly nuts or seeds",
+          "grams": 30,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "poultry"
+        },
+        {
+          "kind": "ingredients",
+          "subject": "grains, possibly farro or quinoa, mixed with greens"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4092
+    },
+    "multi": {
+      "mass": 245,
+      "n": null,
+      "items": [
+        {
+          "description": "Sliced cooked chicken",
+          "id": "171477",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "Farro or wheat berries",
+          "grams": 60,
+          "clarity": "low"
+        },
+        {
+          "description": "Spinach leaves",
+          "id": "168462",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "Green leafy vegetables",
+          "grams": 20,
+          "clarity": "low"
+        },
+        {
+          "description": "Nuts",
+          "grams": 15,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "ingredients",
+          "subject": "Farro or wheat berries"
+        },
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 4010
+    },
+    "answers": [
+      {
+        "kind": "ingredients",
+        "value": "?"
+      },
+      {
+        "kind": "total",
+        "value": "507"
+      }
+    ],
+    "refined": {
+      "mass": 507.00000000000006,
+      "n": null,
+      "items": [
+        {
+          "description": "Sliced cooked chicken breast",
+          "id": "171477",
+          "grams": 120,
+          "clarity": "medium"
+        },
+        {
+          "description": "Farro or wheat berries",
+          "grams": 80,
+          "clarity": "low"
+        },
+        {
+          "description": "Spinach leaves",
+          "id": "168462",
+          "grams": 50,
+          "clarity": "medium"
+        },
+        {
+          "description": "Chopped green herbs",
+          "grams": 20,
+          "clarity": "low"
+        },
+        {
+          "description": "Thin carrot slices",
+          "id": "170393",
+          "grams": 10,
+          "clarity": "medium"
+        },
+        {
+          "description": "Crushed walnuts",
+          "id": "170187",
+          "grams": 30,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 3399
+    }
+  },
+  {
+    "id": "dish_1562876494",
+    "reference": {
+      "mass": 26,
+      "n": [
+        40.106923153,
+        6.487736115999999,
+        1.1716253669999999,
+        0.542953282
+      ]
+    },
+    "single": {
+      "mass": 80,
+      "n": null,
+      "items": [
+        {
+          "description": "chicken breast, cooked, with visible texture and slight browning",
+          "grams": 30,
+          "clarity": "low"
+        },
+        {
+          "description": "asparagus spear, cooked, green with slightly softened texture",
+          "grams": 10,
+          "clarity": "low"
+        },
+        {
+          "description": "crumbled or mashed yellow grain, possibly quinoa or couscous, in",
+          "grams": 25,
+          "clarity": "low"
+        },
+        {
+          "description": "orange-colored roasted vegetable, possibly squash or sweet",
+          "grams": 15,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 3808
+    },
+    "multi": {
+      "mass": 65,
+      "n": [
+        83,
+        10.595,
+        1.579,
+        6.113
+      ],
+      "items": [
+        {
+          "description": "cooked chicken",
+          "id": "171477",
+          "grams": 30,
+          "clarity": "medium"
+        },
+        {
+          "description": "quinoa",
+          "id": "168917",
+          "grams": 25,
+          "clarity": "medium"
+        },
+        {
+          "description": "green beans",
+          "id": "169141",
+          "grams": 10,
+          "clarity": "low"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "total"
+        }
+      ],
+      "ms": 2972
+    },
+    "answers": [
+      {
+        "kind": "total",
+        "value": "26"
+      }
+    ],
+    "refined": {
+      "mass": 26,
+      "n": [
+        32.836,
+        4.5186,
+        0.6406,
+        2.02983
+      ],
+      "items": [
+        {
+          "description": "cooked chicken",
+          "id": "171477",
+          "grams": 15,
+          "clarity": "medium"
+        },
+        {
+          "description": "quinoa",
+          "id": "168917",
+          "grams": 10,
+          "clarity": "medium"
+        },
+        {
+          "description": "green asparagus",
+          "id": "168390",
+          "grams": 5,
+          "clarity": "medium"
+        }
+      ],
+      "ms": 2138
+    }
+  }
+]

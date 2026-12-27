@@ -1,0 +1,8 @@
+{
+ "appId":"app.nutriq.diary",
+ "appName":"MealLens",
+ "webDir":"dist",
+ "server":{"androidScheme":"https","iosScheme":"capacitor","hostname":"localhost"},
+ "android":{"allowMixedContent":false},
+ "ios":{"contentInset":"never"}
+}

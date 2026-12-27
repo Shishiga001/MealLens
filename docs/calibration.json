@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1557853154,
+    "referenceG": 57,
+    "mass": 115,
+    "referenceKcal": 18.810001,
+    "kcal": 40.55,
+    "items": [
+      {
+        "description": "strawberry",
+        "grams": 100,
+        "id": "167762"
+      },
+      {
+        "description": "blueberry",
+        "grams": 15,
+        "id": "171711"
+      }
+    ]
+  },
+  {
+    "id": 1558458847,
+    "referenceG": 143,
+    "mass": 150,
+    "referenceKcal": 74.360001,
+    "kcal": 78,
+    "items": [
+      {
+        "description": "apple",
+        "grams": 150,
+        "id": "171688"
+      }
+    ]
+  },
+  {
+    "id": 1557936599,
+    "referenceG": 63,
+    "mass": 100,
+    "referenceKcal": 22.049999,
+    "kcal": 35,
+    "items": [
+      {
+        "description": "broccoli",
+        "grams": 100,
+        "id": "169967"
+      }
+    ]
+  },
+  {
+    "id": 1557862345,
+    "referenceG": 63,
+    "mass": 100,
+    "referenceKcal": 103.949997,
+    "kcal": null,
+    "items": [
+      {
+        "description": "chopped meat",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": 1559244546,
+    "referenceG": 281,
+    "mass": 235,
+    "referenceKcal": 469.942139,
+    "kcal": null,
+    "items": [
+      {
+        "description": "chicken",
+        "grams": 200,
+        "id": "171477"
+      },
+      {
+        "description": "rice",
+        "grams": 15,
+        "id": "169757"
+      },
+      {
+        "description": "greens",
+        "grams": 10
+      },
+      {
+        "description": "vegetables",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": 1557853429,
+    "referenceG": 276,
+    "mass": 220,
+    "referenceKcal": 330.152985,
+    "kcal": 245.4,
+    "items": [
+      {
+        "description": "Scrambled eggs",
+        "grams": 100,
+        "id": "172187"
+      },
+      {
+        "description": "Diced sweet potatoes",
+        "grams": 100,
+        "id": "168483"
+      },
+      {
+        "description": "Sliced strawberries",
+        "grams": 20,
+        "id": "167762"
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "name": "MealLens — Дневник питания",
+  "short_name": "MealLens",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#faf8f2",
+  "theme_color": "#faf8f2",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "lang": "ru",
+  "description": "Дневник питания, фотоанализ и персональный план",
+  "categories": [
+    "health",
+    "lifestyle"
+  ]
+}

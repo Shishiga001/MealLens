@@ -1,0 +1,752 @@
+[
+  {
+    "id": 1562007739,
+    "referenceG": 65,
+    "mass": 120,
+    "referenceKcal": 28.6,
+    "kcal": null,
+    "items": [
+      {
+        "description": "Caesar salad",
+        "grams": 120,
+        "clarity": "low"
+      }
+    ],
+    "ms": 1922
+  },
+  {
+    "id": 1558721980,
+    "referenceG": 79,
+    "mass": 30,
+    "referenceKcal": 26.860001,
+    "kcal": 10.2,
+    "items": [
+      {
+        "description": "cantaloupe",
+        "id": "169092",
+        "grams": 30,
+        "clarity": "high"
+      }
+    ],
+    "ms": 1518
+  },
+  {
+    "id": 1558725786,
+    "referenceG": 107,
+    "mass": 150,
+    "referenceKcal": 113.527,
+    "kcal": 144,
+    "items": [
+      {
+        "description": "corn on the cob, cut crosswise",
+        "id": "169999",
+        "grams": 150,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1504
+  },
+  {
+    "id": 1562173742,
+    "referenceG": 15,
+    "mass": 11.5,
+    "referenceKcal": 81.149994,
+    "kcal": 53.82,
+    "items": [
+      {
+        "description": "bacon",
+        "id": "168322",
+        "grams": 11.5,
+        "clarity": "medium",
+        "count": 1
+      }
+    ],
+    "ms": 1331
+  },
+  {
+    "id": 1559245920,
+    "referenceG": 57,
+    "mass": 120,
+    "referenceKcal": 14.25,
+    "kcal": 27.6,
+    "items": [
+      {
+        "description": "cauliflower florets",
+        "id": "170397",
+        "grams": 120,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1410
+  },
+  {
+    "id": 1558639526,
+    "referenceG": 78,
+    "mass": 45,
+    "referenceKcal": 31.98,
+    "kcal": 18.45,
+    "items": [
+      {
+        "description": "carrots, sliced",
+        "id": "170393",
+        "grams": 45,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1330
+  },
+  {
+    "id": 1558028606,
+    "referenceG": 65,
+    "mass": 30,
+    "referenceKcal": 19.5,
+    "kcal": 9,
+    "items": [
+      {
+        "description": "watermelon",
+        "id": "167765",
+        "grams": 30,
+        "clarity": "high"
+      }
+    ],
+    "ms": 1294
+  },
+  {
+    "id": 1562008695,
+    "referenceG": 72,
+    "mass": 30,
+    "referenceKcal": 18,
+    "kcal": 6.9,
+    "items": [
+      {
+        "description": "cauliflower",
+        "id": "170397",
+        "grams": 30,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1195
+  },
+  {
+    "id": 1559846034,
+    "referenceG": 32,
+    "mass": 20,
+    "referenceKcal": 11.2,
+    "kcal": 7,
+    "items": [
+      {
+        "description": "broccoli",
+        "id": "169967",
+        "grams": 20,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1198
+  },
+  {
+    "id": 1558113154,
+    "referenceG": 54,
+    "mass": 49,
+    "referenceKcal": 37.259998,
+    "kcal": 33.81,
+    "items": [
+      {
+        "description": "grapes",
+        "id": "174683",
+        "grams": 49,
+        "clarity": "high",
+        "count": 10
+      }
+    ],
+    "ms": 1270
+  },
+  {
+    "id": 1565034281,
+    "referenceG": 306,
+    "mass": 180,
+    "referenceKcal": 228.459991,
+    "kcal": null,
+    "items": [
+      {
+        "description": "cauliflower florets",
+        "id": "170397",
+        "grams": 120,
+        "clarity": "medium"
+      },
+      {
+        "description": "dark roasted or sautéed vegetable pieces",
+        "grams": 60,
+        "clarity": "low"
+      }
+    ],
+    "ms": 1886
+  },
+  {
+    "id": 1565383026,
+    "referenceG": 287,
+    "mass": 240,
+    "referenceKcal": 171.559998,
+    "kcal": 104.6,
+    "items": [
+      {
+        "description": "spinach leaves",
+        "id": "168462",
+        "grams": 100,
+        "clarity": "medium"
+      },
+      {
+        "description": "sliced cucumbers",
+        "id": "168409",
+        "grams": 80,
+        "clarity": "medium"
+      },
+      {
+        "description": "dark olives",
+        "id": "169094",
+        "grams": 60,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 2519
+  },
+  {
+    "id": 1560443537,
+    "referenceG": 411,
+    "mass": 342.4,
+    "referenceKcal": 237.639999,
+    "kcal": 179.078,
+    "items": [
+      {
+        "description": "pineapple",
+        "id": "169124",
+        "grams": 120,
+        "clarity": "high"
+      },
+      {
+        "description": "strawberry",
+        "id": "167762",
+        "grams": 60,
+        "clarity": "medium",
+        "count": 5
+      },
+      {
+        "description": "raspberry",
+        "id": "167755",
+        "grams": 19,
+        "clarity": "medium",
+        "count": 10
+      },
+      {
+        "description": "blueberry",
+        "id": "171711",
+        "grams": 20.4,
+        "clarity": "medium",
+        "count": 15
+      },
+      {
+        "description": "blackberry",
+        "id": "173946",
+        "grams": 25,
+        "clarity": "medium"
+      },
+      {
+        "description": "grape",
+        "id": "174683",
+        "grams": 98,
+        "clarity": "medium",
+        "count": 20
+      }
+    ],
+    "ms": 3062
+  },
+  {
+    "id": 1566328805,
+    "referenceG": 488,
+    "mass": 685,
+    "referenceKcal": 927.809998,
+    "kcal": null,
+    "items": [
+      {
+        "description": "pizza slice",
+        "grams": 300,
+        "clarity": "low"
+      },
+      {
+        "description": "chopped chicken",
+        "grams": 200,
+        "clarity": "low"
+      },
+      {
+        "description": "diced pineapple",
+        "id": "169124",
+        "grams": 100,
+        "clarity": "medium"
+      },
+      {
+        "description": "cherry tomatoes",
+        "id": "170457",
+        "grams": 85,
+        "clarity": "medium",
+        "count": 5
+      }
+    ],
+    "ms": 2411
+  },
+  {
+    "id": 1558028194,
+    "referenceG": 172,
+    "mass": 245,
+    "referenceKcal": 228.050003,
+    "kcal": null,
+    "items": [
+      {
+        "description": "watermelon, chopped into cubes",
+        "id": "167765",
+        "grams": 120,
+        "clarity": "medium"
+      },
+      {
+        "description": "potato, roasted and cut into chunks",
+        "grams": 80,
+        "clarity": "low"
+      },
+      {
+        "description": "bacon, cooked and curled",
+        "grams": 45,
+        "clarity": "low"
+      }
+    ],
+    "ms": 2392
+  },
+  {
+    "id": 1560442258,
+    "referenceG": 185,
+    "mass": 103,
+    "referenceKcal": 289.369995,
+    "kcal": 135.44,
+    "items": [
+      {
+        "description": "bacon",
+        "id": "168322",
+        "grams": 23,
+        "clarity": "medium",
+        "count": 2
+      },
+      {
+        "description": "strawberry",
+        "id": "167762",
+        "grams": 60,
+        "clarity": "medium",
+        "count": 5
+      },
+      {
+        "description": "blackberry",
+        "id": "173946",
+        "grams": 20,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1995
+  },
+  {
+    "id": 1563468269,
+    "referenceG": 302,
+    "mass": 280,
+    "referenceKcal": 129.01001,
+    "kcal": 120.2,
+    "items": [
+      {
+        "description": "watermelon, chopped",
+        "id": "167765",
+        "grams": 120,
+        "clarity": "medium"
+      },
+      {
+        "description": "pineapple, chopped",
+        "id": "169124",
+        "grams": 100,
+        "clarity": "medium"
+      },
+      {
+        "description": "berries (raspberries, blackberries, blueberries)",
+        "id": "171711",
+        "grams": 60,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 2543
+  },
+  {
+    "id": 1568047973,
+    "referenceG": 234,
+    "mass": 180,
+    "referenceKcal": 295.559052,
+    "kcal": 199.8,
+    "items": [
+      {
+        "description": "scrambled eggs",
+        "id": "172187",
+        "grams": 120,
+        "clarity": "high"
+      },
+      {
+        "description": "broccoli",
+        "id": "169967",
+        "grams": 60,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1704
+  },
+  {
+    "id": 1560370833,
+    "referenceG": 99,
+    "mass": 50,
+    "referenceKcal": 177.003006,
+    "kcal": null,
+    "items": [
+      {
+        "description": "chocolate-filled pastry or tart",
+        "grams": 50,
+        "clarity": "low"
+      }
+    ],
+    "ms": 1529
+  },
+  {
+    "id": 1562946075,
+    "referenceG": 297,
+    "mass": 280,
+    "referenceKcal": 557.884033,
+    "kcal": null,
+    "items": [
+      {
+        "description": "scrambled eggs",
+        "id": "172187",
+        "grams": 120,
+        "clarity": "high"
+      },
+      {
+        "description": "watermelon cubes",
+        "id": "167765",
+        "grams": 60,
+        "clarity": "medium"
+      },
+      {
+        "description": "meatballs",
+        "grams": 100,
+        "clarity": "low"
+      }
+    ],
+    "ms": 2036
+  },
+  {
+    "id": 1561576295,
+    "referenceG": 232,
+    "mass": 220,
+    "referenceKcal": 249.067139,
+    "kcal": null,
+    "items": [
+      {
+        "description": "mixed greens salad",
+        "grams": 120,
+        "clarity": "low"
+      },
+      {
+        "description": "black olives",
+        "id": "169094",
+        "grams": 40,
+        "clarity": "high"
+      },
+      {
+        "description": "toasted bread cubes",
+        "id": "172689",
+        "grams": 60,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 2141
+  },
+  {
+    "id": 1561748862,
+    "referenceG": 87,
+    "mass": 120,
+    "referenceKcal": 154.772949,
+    "kcal": 247.2,
+    "items": [
+      {
+        "description": "salmon fillet",
+        "id": "175168",
+        "grams": 120,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 1504
+  },
+  {
+    "id": 1561148481,
+    "referenceG": 140,
+    "mass": 260,
+    "referenceKcal": 281.281128,
+    "kcal": null,
+    "items": [
+      {
+        "description": "pizza slice",
+        "grams": 120,
+        "clarity": "low"
+      },
+      {
+        "description": "salad greens and cucumber",
+        "grams": 60,
+        "clarity": "low"
+      },
+      {
+        "description": "rice with mushrooms",
+        "grams": 80,
+        "clarity": "low"
+      }
+    ],
+    "ms": 2435
+  },
+  {
+    "id": 1561661552,
+    "referenceG": 325,
+    "mass": 330,
+    "referenceKcal": 394.725677,
+    "kcal": null,
+    "items": [
+      {
+        "description": "white rice",
+        "id": "169757",
+        "grams": 80,
+        "clarity": "medium"
+      },
+      {
+        "description": "broccoli",
+        "id": "169967",
+        "grams": 100,
+        "clarity": "medium"
+      },
+      {
+        "description": "cucumber",
+        "id": "168409",
+        "grams": 50,
+        "clarity": "high"
+      },
+      {
+        "description": "cooked meat",
+        "grams": 60,
+        "clarity": "low"
+      },
+      {
+        "description": "mushrooms",
+        "id": "169251",
+        "grams": 40,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 2892
+  },
+  {
+    "id": 1562873264,
+    "referenceG": 595,
+    "mass": 335,
+    "referenceKcal": 503.60022,
+    "kcal": null,
+    "items": [
+      {
+        "description": "fried rice with mixed ingredients",
+        "grams": 150,
+        "clarity": "low"
+      },
+      {
+        "description": "cooked fish",
+        "grams": 100,
+        "clarity": "low"
+      },
+      {
+        "description": "green leafy vegetables",
+        "grams": 80,
+        "clarity": "low"
+      },
+      {
+        "description": "green bean",
+        "id": "169141",
+        "grams": 5,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 3091
+  },
+  {
+    "id": 1561404485,
+    "referenceG": 349,
+    "mass": 350,
+    "referenceKcal": 511.373352,
+    "kcal": null,
+    "items": [
+      {
+        "description": "roasted carrots",
+        "id": "170394",
+        "grams": 120,
+        "clarity": "medium"
+      },
+      {
+        "description": "sliced meat",
+        "grams": 150,
+        "clarity": "low"
+      },
+      {
+        "description": "salad greens and red onion",
+        "grams": 80,
+        "clarity": "low"
+      }
+    ],
+    "ms": 2578
+  },
+  {
+    "id": 1565640549,
+    "referenceG": 139,
+    "mass": 92,
+    "referenceKcal": 45.482903,
+    "kcal": null,
+    "items": [
+      {
+        "description": "asparagus",
+        "id": "168390",
+        "grams": 30,
+        "clarity": "medium"
+      },
+      {
+        "description": "lettuce",
+        "id": "169249",
+        "grams": 20,
+        "clarity": "medium"
+      },
+      {
+        "description": "spinach",
+        "id": "168462",
+        "grams": 15,
+        "clarity": "high"
+      },
+      {
+        "description": "cherry tomato",
+        "id": "170457",
+        "grams": 17,
+        "clarity": "medium",
+        "count": 1
+      },
+      {
+        "description": "diced fruit or vegetable",
+        "grams": 10,
+        "clarity": "low"
+      }
+    ],
+    "ms": 2825
+  },
+  {
+    "id": 1561578865,
+    "referenceG": 246,
+    "mass": 317,
+    "referenceKcal": 417.185303,
+    "kcal": null,
+    "items": [
+      {
+        "description": "arugula salad",
+        "grams": 50,
+        "clarity": "low"
+      },
+      {
+        "description": "penne pasta with greens",
+        "grams": 30,
+        "clarity": "low"
+      },
+      {
+        "description": "roasted cherry tomatoes",
+        "id": "170457",
+        "grams": 102,
+        "clarity": "medium",
+        "count": 6
+      },
+      {
+        "description": "broccoli",
+        "id": "169967",
+        "grams": 35,
+        "clarity": "medium"
+      },
+      {
+        "description": "cheese pizza slice",
+        "grams": 100,
+        "clarity": "low"
+      }
+    ],
+    "ms": 3086
+  },
+  {
+    "id": 1568664972,
+    "referenceG": 221,
+    "mass": 200,
+    "referenceKcal": 303.422241,
+    "kcal": null,
+    "items": [
+      {
+        "description": "spinach salad with mixed greens",
+        "grams": 120,
+        "clarity": "low"
+      },
+      {
+        "description": "chicken pieces with grain-like topping",
+        "grams": 80,
+        "clarity": "low"
+      }
+    ],
+    "ms": 2153
+  },
+  {
+    "id": 1561662532,
+    "referenceG": 191,
+    "mass": 194,
+    "referenceKcal": 166.455505,
+    "kcal": 128.67000000000002,
+    "items": [
+      {
+        "description": "green beans",
+        "id": "169141",
+        "grams": 30,
+        "clarity": "medium"
+      },
+      {
+        "description": "sliced zucchini",
+        "id": "169291",
+        "grams": 25,
+        "clarity": "medium"
+      },
+      {
+        "description": "spinach",
+        "id": "168462",
+        "grams": 20,
+        "clarity": "high"
+      },
+      {
+        "description": "cherry tomatoes",
+        "id": "170457",
+        "grams": 34,
+        "clarity": "medium",
+        "count": 2
+      },
+      {
+        "description": "corn kernels",
+        "id": "169999",
+        "grams": 40,
+        "clarity": "medium"
+      },
+      {
+        "description": "cubed tofu",
+        "id": "172475",
+        "grams": 45,
+        "clarity": "medium"
+      }
+    ],
+    "ms": 3875
+  }
+]
