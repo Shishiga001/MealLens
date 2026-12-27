@@ -10,5 +10,5 @@
 | Onest | [SIL Open Font License 1.1](public/Onest-LICENSE.txt). |
 | Gradle Wrapper | [Gradle](https://github.com/gradle/gradle), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). |
 | JavaScript и мобильные зависимости / JavaScript and mobile dependencies | Версии и объявленные лицензии npm-пакетов зафиксированы в [package-lock.json](package-lock.json). Сохраняйте лицензии и уведомления соответствующих пакетов при их распространении. |
-| llama.cpp и модели Qwen | Загружаются отдельно; их собственные условия применяются независимо от лицензии MealLens. Ссылки находятся в [инструкции установки](README.md#установка-с-нуля). |
+| llama.cpp и модели Qwen | Загружаются отдельно; их собственные условия применяются независимо от лицензии MealLens. Ссылки находятся в [инструкции установки](GUIDE.ru.md#установка-с-нуля). |
 

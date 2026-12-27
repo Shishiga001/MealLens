@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">MealLens</title>
+  <desc id="desc">MealLens nutrition diary, food recognition and personalized goals.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#102E25"/>
+      <stop offset="1" stop-color="#21573F"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#CEDDC3" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#CEDDC3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#E4ECDF" stroke-opacity=".065"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="318" rx="26" fill="url(#background)" stroke="#37654E" stroke-width="2"/>
+  <rect x="664" y="2" width="534" height="316" rx="24" fill="url(#grid)"/>
+  <ellipse cx="985" cy="155" rx="240" ry="155" fill="url(#glow)"/>
+  <g transform="translate(63 53) scale(1.05)" fill="#D1E4BA">
+    <path d="M5 5C20 5 25 12 23 24 11 25 5 18 5 5Z"/>
+    <path d="M44 4C45 29 36 42 13 43c5-12 13-21 22-29-12 7-20 15-25 23C7 17 26 6 44 4Z"/>
+  </g>
+  <text x="129" y="87" fill="#D1E4BA" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3">OPEN SOURCE NUTRITION DIARY</text>
+  <text x="63" y="169" fill="#FCFAF3" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="-3">MealLens</text>
+  <text x="67" y="214" fill="#DDE9D8" font-family="Arial, Helvetica, sans-serif" font-size="25">See your food. Know your nutrition.</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">
+    <circle cx="73" cy="262" r="4" fill="#FFC56E"/><text x="87" y="267" fill="#E9EEDD">CALORIES</text>
+    <circle cx="205" cy="262" r="4" fill="#98D5C2"/><text x="219" y="267" fill="#E9EEDD">MACROS</text>
+    <circle cx="330" cy="262" r="4" fill="#F2A5A1"/><text x="344" y="267" fill="#E9EEDD">SMART DIARY</text>
+  </g>
+  <g transform="translate(925 160)">
+    <circle r="124" fill="#143B2F" stroke="#C8D7BE" stroke-opacity=".16" stroke-width="1.5"/>
+    <circle r="100" fill="none" stroke="#618B74" stroke-width="22" stroke-opacity=".34"/>
+    <circle r="100" fill="none" stroke="#FFC56E" stroke-width="22" stroke-linecap="round" stroke-dasharray="328 628" transform="rotate(-90)"/>
+    <circle r="72" fill="none" stroke="#D3E5C7" stroke-width="2" stroke-opacity=".20" stroke-dasharray="2 7"/>
+    <g transform="translate(-29 -29) scale(1.22)" fill="#D1E4BA">
+      <path d="M5 5C20 5 25 12 23 24 11 25 5 18 5 5Z"/>
+      <path d="M44 4C45 29 36 42 13 43c5-12 13-21 22-29-12 7-20 15-25 23C7 17 26 6 44 4Z"/>
+    </g>
+    <circle cx="102" cy="-56" r="7" fill="#F2A5A1"/>
+    <circle cx="-108" cy="65" r="7" fill="#98D5C2"/>
+  </g>
+  <g stroke="#DDE9D8" stroke-opacity=".35" stroke-width="1.5" fill="none">
+    <path d="M744 58h-17v17M1104 58h17v17M744 262h-17v-17M1104 262h17v-17"/>
+  </g>
+</svg>

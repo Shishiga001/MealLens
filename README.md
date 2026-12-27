@@ -1,126 +1,114 @@
 <div align="center">
-  <img src="public/logo.svg" alt="" width="76">
-  <h1>MealLens</h1>
-  <p>Дневник питания с разбором блюд по фото, персональными целями КБЖУ и синхронизацией.</p>
-  <p>
-    <a href="#быстрый-запуск">Быстрый запуск</a> ·
-    <a href="docs/ARCHITECTURE.md">Архитектура</a> ·
-    <a href="docs/accuracy10.md">Точность фотоанализа</a> ·
-    <a href="CHANGELOG.md">История изменений</a>
-  </p>
-  <p><code>v1.0.1</code> · <code>Node.js 24+</code> · <code>React</code> · <code>PWA</code></p>
+
+<img src="docs/brand/meallens-banner.svg" alt="MealLens · Nutrition diary" width="100%">
+
+**A smarter food diary for everyday nutrition.**
+
+Analyze meals from photos, track calories and macros, and adjust your nutrition to your goals.
+
+[![Release](https://img.shields.io/github/v/release/Shishiga001/MealLens?style=flat-square&color=21573f)](https://github.com/Shishiga001/MealLens/releases/latest)
+[![License](https://img.shields.io/github/license/Shishiga001/MealLens?style=flat-square&color=21573f)](LICENSE)
+[![Build & tests](https://github.com/Shishiga001/MealLens/actions/workflows/checks.yml/badge.svg)](https://github.com/Shishiga001/MealLens/actions/workflows/checks.yml)
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-21573f?style=flat-square)](https://nodejs.org/)
+[![PWA](https://img.shields.io/badge/Platform-PWA-21573f?style=flat-square)](#desktop--mobile)
+
+**English** · [Русский](README.ru.md)
+
+[**Download latest release**](https://github.com/Shishiga001/MealLens/releases/latest) · [Quick start](#quick-start) · [Features](#features) · [Report an issue](https://github.com/Shishiga001/MealLens/issues)
+
 </div>
 
-<img src="docs/screenshots/desktop.png" alt="MealLens на компьютере. Дневник, баланс калорий, вода и приём пищи" width="100%">
+## Desktop & mobile
 
-[Посмотреть мобильный интерфейс](docs/screenshots/iphone.png). Снимки сделаны с демонстрационной записью.
+<div align="center">
+  <a href="docs/screenshots/desktop.png"><img src="docs/screenshots/desktop.png" alt="MealLens desktop dashboard with calories, macros, water and meals" width="71%"></a>
+  <a href="docs/screenshots/iphone.png"><img src="docs/screenshots/iphone.png" alt="MealLens mobile diary" width="25%"></a>
+  <p><sub>Desktop and mobile views with demo data. Click either screenshot to enlarge.</sub></p>
+</div>
 
-## Возможности
+MealLens is a self-hostable, offline-capable nutrition tracker. Start with a photo or add food manually, review the ingredients and portion sizes, and keep everything in one diary.
 
-| Раздел | Что умеет MealLens |
-| --- | --- |
-| Фотоанализ | До пяти ракурсов блюда, уточняющие вопросы, ручная проверка ингредиентов и веса. Локальная модель Qwen3-VL. |
-| Дневник | Приёмы пищи, вода, вес, замеры, история и повтор сохранённых блюд. |
-| Продукты | Поиск по USDA, штрихкоды Open Food Facts, этикетки, избранное и собственные рецепты. |
-| Персональный план | Восемь целей, тренировки и дни отдыха, рекомендации, недельное меню и список покупок. |
-| Устройства | Установка PWA, офлайн-дневник, синхронизация по аккаунту, экспорт JSON и CSV. |
+## Features
 
-## Быстрый запуск
+| | Feature | What it does |
+|---|---|---|
+| 📷 | **AI food recognition** | Analyze up to five photos of the same meal, answer clarification questions, review and edit ingredients and portions. |
+| 🍽️ | **Food diary** | Log meals, water, weight and measurements. Reuse past meals and favorites. |
+| 🎯 | **Personal goals** | Calculate daily calorie and macro targets from profile, activity and goals, including weight loss, maintenance and muscle gain. |
+| 🔎 | **Food database** | Search USDA FoodData Central, scan barcodes via Open Food Facts, read nutrition labels and create recipes. |
+| 📊 | **Progress & planning** | Track calories and nutrients, review trends, plan meals and generate a shopping list. |
+| 🔄 | **Offline & sync** | Install as a PWA on desktop and phone, keep an offline diary and sync through a configured server. Export JSON and CSV. |
 
-Установите Node.js 24 LTS или новее. В каталоге проекта выполните:
+## How photo analysis works
 
-```sh
+**1. Capture** one or several views of a meal → **2. Clarify** uncertain ingredients and portions → **3. Review** estimated calories and macros → **4. Save** to your diary.
+
+Local recognition uses Qwen3-VL through llama.cpp. Food values are matched against nutrition databases; estimates are editable before saving. No paid AI API is required for the local setup. For an objective view of current performance, see the [benchmark and methodology](docs/accuracy10.md).
+
+## Quick start
+
+> Node.js 24 LTS or newer and a modern browser are required. The release includes source code, not a standalone installer.
+
+Download the [latest release](https://github.com/Shishiga001/MealLens/releases/latest) and extract **Source code (zip)**, or clone this repository:
+
+```bash
+git clone https://github.com/Shishiga001/MealLens.git
+cd MealLens
 npm ci
 npm run build
 npm start
 ```
 
-Откройте http://127.0.0.1:4173. Для включения фотоанализа установите локальную модель по инструкции ниже.
+Open **http://127.0.0.1:4173**.
 
-- [Размещение для доступа с телефона](docs/cloud.md). Конфигурация Render и PostgreSQL подготовлена. Для синхронизации нужен запущенный сервер с HTTPS.
-- [Обновление и резервные копии](docs/v10.md).
-- [Подключение локальной модели и полный справочник](#установка-с-нуля).
+<details>
+<summary><strong>Enable local photo recognition (Windows x64)</strong></summary>
 
-## Точность распознавания
-
-На тесте из 62 блюд приложение рассчитало все предложенные позиции для 14 блюд по одному фото и для 22 по двум. Для этих 22 блюд медианная ошибка калорийности по двум снимкам составила 31,78%. С известной массой она составила 20,19%. Перед сохранением проверьте состав, вес и добавки. [Методика и исходные результаты](docs/accuracy10.md).
-
-## Установка с нуля
-
-Нужны Node.js 24 LTS или новее с npm и современный браузер. Проверено на Windows с Node.js 26.13.1. Для Windows x64 с поддержкой Vulkan доступна установка модели в каталог проекта. Скрипт загружает примерно 3 ГБ для 4B и сверяет SHA-256. Веса, двоичные файлы и рабочая БД исключены из Git.
+After installing dependencies and building the app, run the following in PowerShell instead of `npm start`:
 
 ```powershell
-npm.cmd ci
-npm.cmd run build
 .\scripts\setup-ai.ps1
 npm.cmd run launch
 ```
 
-Без распознавания пропустите установку модели и запустите `npm.cmd start`. Для менее мощного ПК вместо стандартной установки можно выполнить `.\scripts\setup-ai.ps1 -Compact` (около 1,6 ГБ). При наличии обеих моделей приложение выбирает 4B. В .env можно явно задать `VISION_MODEL=2b` или `VISION_MODEL=4b`. Порты локального сервера модели — 8192 для 2B и 8193 для 4B.
+The standard setup downloads the 4B model (about 3 GB). For a more compact 2B setup, pass `-Compact` to the setup script. See the [complete model and installation guide](GUIDE.ru.md#установка-с-нуля) for other operating systems and options.
 
-Владельцы других ОС могут установить llama.cpp с поддержкой изображений, загрузить [Qwen3-VL-4B-Instruct GGUF](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF) и сохранить файлы Qwen3VL-4B-Instruct-Q4_K_M.gguf и mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf под исходными именами в .models. Для компактного варианта нужно загрузить [Qwen3-VL-2B-Instruct GGUF](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF), поместить Q4_K_M и mmproj Q8_0 в `.models/model.gguf` и `.models/vision.gguf`, указать абсолютный путь к llama-server в LLAMA_SERVER и выполнить `npm run ai` отдельно от `npm start`. Внешний ключ ИИ не нужен.
+</details>
 
-Для разработки сначала запустите сервер, затем в другом терминале выполните `npm.cmd run dev`. Vite проксирует API на 4173. Офлайн-режим проверяйте после сборки на 4173. После изменения клиентского кода повторите сборку и обновите страницу после загрузки новой версии service worker.
+<details>
+<summary><strong>Use MealLens on your phone</strong></summary>
 
-## Первые действия
+The app works as an installable progressive web app. Configure a reachable HTTPS server for phone access and account sync. Then open the server URL on your phone and use Add to Home Screen / Install app.
 
-1. При первом запуске заполните анкету, выберите цель, добавьте тренировки и проверьте расчёт перед применением. Можно нажать «Позже» и вернуться через «Настроить личный план». До настройки 2000 ккал, 100/68/247 г БЖУ и 2000 мл воды служат примерами. [Методика, ограничения и пересмотр плана](docs/plan.md).
-2. Создайте аккаунт в «Мой профиль → Регистрация». Гостевой дневник перенесётся в новый аккаунт. Вход в существующий аккаунт оставляет гостевые данные отдельно. Логин не требует почтового ящика. Восстановление пароля по email не реализовано.
-3. Нажмите «Сканировать», на компьютере загрузите снимок или разрешите доступ к веб-камере. На сенсорном экране кнопка запрашивает системную камеру. Для выбора из галереи используйте «Добавить еду → Фото». Выберите от одного до пяти снимков одного блюда. Снимите тарелку целиком, по возможности добавьте вид сбоку. Лишнее фото удаляется нажатием на миниатюру. Диаметр тарелки и пояснение необязательны.
-4. Нажмите «Распознать блюдо». При необходимости появится до трёх уточнений по одному. Выберите вариант, введите ответ вручную или нажмите «Не знаю». После ответов ИИ повторно рассмотрит все фото. «Быстрый анализ» сразу открывает проверку без вопросов. Проверьте **все** строки, приготовление, массу, масло, панировку и соусы. Нажатие на название заменяет продукт. Уточните массу на весах или выберите бытовую меру. Если указан диаметр и в справочнике есть подходящая объёмная мера, откройте «Уточнить порцию → По диаметру тарелки». Проверьте долю площади и среднюю толщину, затем примените приблизительный вес. Для взвешенной порции введите массу еды без посуды. Приложение распределит остаток между оценёнными порциями и сохранит ручные значения. Пропорции компонентов остаются оценочными. Нераспознанные строки требуют ручной привязки или удаления.
-   - «Проверить состав» переводит к первой спорной строке. Нажмите «Всё верно», выберите вариант с КБЖУ из справочника или найдите другой продукт. Для явного указания массы напишите в уточнении «общий вес 285 г».
-   - В режиме фото «Разобрать по ингредиентам» запускает дополнительную проверку. Сопоставьте предложенный список с блюдом и выберите «Применить состав» или «Оставить прежний состав». Исключённый продукт можно вернуть отдельной кнопкой.
-5. Сохраните запись. Приёмы нумеруются отдельно для каждого дня. Чтобы дополнить существующий, нажмите плюс у его номера. Общая кнопка добавления открывает следующий номер. При повторном распознавании кнопка «Как раньше» предложит ваш продукт и медиану последних пяти явно введённых порций. Применяйте подсказку только при совпадении блюда. Запоминание и показ подсказок отключаются в настройках. Прежние правки остаются в аккаунте. Модель не дообучается.
-6. На вкладке «Штрихкод» отсканируйте EAN/UPC, введите цифры или загрузите фото этикетки. Выберите «На 100 г» либо «На порцию». Для порции укажите массу в граммах. Сравните оба итога с упаковкой перед сохранением. Для жидкостей нужна известная масса или плотность. В текстовом режиме вводите «рис 150 г, курица 120 г». Нажмите кольцо для просмотра остальных нутриентов.
-7. Чтобы сохранить весь приём, нажмите закладку рядом с его номером. Повторите его через «Добавить еду → Приёмы». Для создания рецепта нажмите дискету внутри записи или «Продукты → Создать рецепт». Укажите вес готового блюда и количество порций. В разделе «Изменить количество ингредиентов» можно пересчитать весь рецепт на другое число порций.
-8. В настройках доступны экспорт JSON без фотографий, удаление фотографий, история и вход. CSV в аналитике содержит дневные итоги за выбранный период. Удаление аккаунта требует пароля и соединения с сервером.
-9. В «ИИ-помощник → Меню» выберите день или неделю и укажите продукты дома. Закрепите подходящие блюда. Кнопка «Сравнить замены» показывает варианты с граммовками и БЖУ. В дневник добавляйте только съеденные порции. Покупки пересчитываются вместе с меню. Отметки о покупке сохраняются для конкретного продукта и количества.
-10. В «Аналитика → Состав рациона» видны средние и количество дней с данными по каждому нутриенту. В личном плане откройте «Динамика» для проверки трёх прошедших недель. Изменение КБЖУ применяется только после подтверждения.
-10. В настройках «Восстановить из копии» позволяет проверить JSON и добавить отсутствующие записи. Храните экспорт в защищённом месте. Подробности и ограничения описаны в [руководстве 0.5](docs/v05.md).
+See [cloud deployment and synchronization](docs/cloud.md).
 
-## Мобильная установка и облако
+</details>
 
-Один сервер должен быть доступен всем устройствам по одному HTTPS-адресу. Адрес 127.0.0.1 виден только самому ПК. В этой рабочей папке не создано публичное размещение, нет облачных паролей и подписок.
+## Documentation
 
-- В Safari на iOS откройте меню «Поделиться» и выберите добавление на экран «Домой».
-- В Chrome на Android используйте установку приложения из меню браузера.
-- В Edge или Chrome на Windows используйте значок установки либо меню приложений.
+| Guide | Description |
+|---|---|
+| [Full user guide (RU)](GUIDE.ru.md) | Detailed setup, local models, usage and troubleshooting |
+| [Architecture](docs/ARCHITECTURE.md) | Application structure, data and privacy |
+| [Recognition benchmark](docs/accuracy10.md) | Evaluation methods and results |
+| [Deployment](docs/cloud.md) | Server, connectivity and synchronization |
+| [Updates & backups](docs/v10.md) | Upgrade and data backup instructions |
+| [Changelog](CHANGELOG.md) | Release history |
 
-Перед работой офлайн дождитесь первой успешной загрузки. Установка и поддержка функций зависят от браузера. См. [рекомендации MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable). Физические смартфоны в ходе разработки не использовались.
+## Under the hood
 
-### Развёртывание
+React · Vite · Node.js · SQLite / PostgreSQL · PWA · Qwen3-VL / llama.cpp
 
-1. На своём сервере установите Node.js, перенесите исходники без .models, .data, .env и node_modules, выполните `npm ci` и `npm run build`. Для PostgreSQL создайте отдельную пустую БД UTF-8 и пользователя только для неё. Сервер при запуске создаёт таблицы. Переключение DATABASE_URL не копирует старую локальную БД.
-2. Сделайте закрытую копию [.env.example](.env.example) в .env. Задайте APP_ORIGIN без завершающего слеша, например `https://food.example.org`, DATABASE_URL для PostgreSQL, OFF_CONTACT с реальным URL контакта. Соединение PostgreSQL по умолчанию требует доверенный TLS-сертификат. Для своего CA используйте NODE_EXTRA_CA_CERTS. PG_LOCAL=1 оставьте только для изолированных локальных проверок. Без DATABASE_URL используется SQLite с постоянным томом в .data.
-3. Запустите `npm start` за HTTPS-прокси на той же машине. Для Caddy достаточно адреса вашего домена с директивой `reverse_proxy 127.0.0.1:4173`. Прокси должен перезаписывать недоверенные заголовки пересылки адресов, принимать запросы до 5 МБ и ожидать распознавание не менее 95 секунд. Оставьте Node и порты 8192 и 8193 вне публичного доступа. Для одноузловой установки используйте один процесс Node. Не публикуйте Vite.
-4. Для ИИ установите модель на сервере приложения, запустите `npm run ai` в отдельном процессе на loopback и задайте AI_ENABLED=1 перед запуском Node. В режиме APP_ORIGIN инференс доступен только вошедшим пользователям. Если на сервере нет модели, не включайте эту опцию. При разработке на локальном адресе анализ разрешён гостю.
-5. Проверьте регистрацию, запись, повторный вход со второго устройства, отключение сети и разрешение конфликта до ввода личных данных. Настройте резервное копирование БД, срок хранения и очистку журналов. Публичный многопользовательский сервис потребует отдельного аудита, защиты регистрации от злоупотреблений, восстановления доступа и проверки требований к обработке персональных данных.
+## Contributing
 
-Для развёртывания через Compose подготовлены [compose.yaml](compose.yaml), [Caddyfile](Caddyfile) и [инструкция](docs/v09.md). В этом варианте наружу выходят только порты прокси, данные SQLite хранятся в отдельном томе. Для ИИ используйте описанный выше запуск на хосте. Сборка Docker и выпуск публичного сертификата требуют проверки на целевом сервере.
+Have an idea or found a bug? [Open an issue](https://github.com/Shishiga001/MealLens/issues). Pull requests are welcome.
 
-## Тестирование
+For development and verification, run `npm test` and `npm run build`.
 
-Для версии 1.0 выполните `node scripts/score-10.js`. [Результаты и методика 1.0](docs/accuracy10.md).
+## License
 
-Для версии 0.6 выполните `node scripts/score-06.js`. [Методика и воспроизведение](docs/accuracy06.md). Для пересчёта результатов 0.5 выполните `node scripts/score-05.js`. Нужны зависимости проекта и файлы из docs/results. Для проверки пяти ракурсов в обоих браузерах дополнительно задайте `$env:LIVE_MULTIVIEW='1'` перед запуском e2e и подготовьте `.models/test-00000.parquet` по [инструкции](docs/interactive.md).
+MealLens original code is licensed under [GNU GPL-3.0-only](LICENSE). Third-party licenses and data attribution are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-```powershell
-npm.cmd test
-npm.cmd run build
-npx.cmd playwright install webkit
-$env:LIVE_AI='1'
-$env:LIVE_OFF='1'
-npm.cmd run e2e
-$env:WEBKIT='1'
-npm.cmd run e2e
-```
-
-Для проверки перехода на 1.0 см. [инструкции по обновлению](docs/v10.md). Для прогона на пяти кадрах одного блюда задайте LIVE_MULTIVIEW=1 только при наличии .models/test-00000.parquet из Nutrition5k. Тестовые фотографии набора данных и веса моделей в архив не входят.
-
-Для первого прогона нужен Chrome, для второго WebKit. LIVE_AI требует запущенный llama-server. LIVE_OFF отправляет публичный тестовый код в Open Food Facts. Без этих переменных зависимые тесты пропускаются. Тесты используют свои порты 4189 и 4197 и SQLite в памяти. Для проверки API на PostgreSQL задайте TEST_DATABASE_URL **только для отдельной локальной тестовой БД**. Для измерений версии 0.3 см. [сравнение моделей](docs/RECOGNITION.md). Для исходных небольших групп запустите `node scripts/benchmark.js` и `node scripts/benchmark.js --holdout` с моделью.
-
-Подробности приведены в [описании архитектуры](docs/ARCHITECTURE.md), [отчёте о проверке](docs/ACCURACY.md) и [истории изменений](CHANGELOG.md).
-
-## Лицензия
-
-Copyright © 2026 Shishiga001. Оригинальный программный код MealLens распространяется по [GNU GPL-3.0-only](LICENSE). Лицензии сторонних компонентов и источников данных указаны в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+<div align="center">
+  <sub>MealLens · Open-source nutrition tracking</sub>
+</div>
