@@ -21,8 +21,8 @@
 ## Компьютер и телефон
 
 <div align="center">
-  <a href="docs/screenshots/desktop.png"><img src="docs/screenshots/desktop.png" alt="MealLens на компьютере — калории, КБЖУ, вода и приёмы пищи" width="71%"></a>
-  <a href="docs/screenshots/iphone.png"><img src="docs/screenshots/iphone.png" alt="MealLens на телефоне" width="25%"></a>
+  <a href="docs/screenshots/desktop.png"><img src="docs/screenshots/desktop.png" alt="MealLens на компьютере — калории, КБЖУ, вода и приёмы пищи" width="68.5%"></a>
+  <a href="docs/screenshots/iphone.png"><img src="docs/screenshots/iphone.png" alt="MealLens на телефоне" width="27.4%"></a>
   <p><sub>Интерфейс ПК и телефона с демонстрационными данными. Нажми на скриншот, чтобы увеличить.</sub></p>
 </div>
 

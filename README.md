@@ -21,8 +21,8 @@ Analyze meals from photos, track calories and macros, and adjust your nutrition 
 ## Desktop & mobile
 
 <div align="center">
-  <a href="docs/screenshots/desktop.png"><img src="docs/screenshots/desktop.png" alt="MealLens desktop dashboard with calories, macros, water and meals" width="71%"></a>
-  <a href="docs/screenshots/iphone.png"><img src="docs/screenshots/iphone.png" alt="MealLens mobile diary" width="25%"></a>
+  <a href="docs/screenshots/desktop.png"><img src="docs/screenshots/desktop.png" alt="MealLens desktop dashboard with calories, macros, water and meals" width="68.5%"></a>
+  <a href="docs/screenshots/iphone.png"><img src="docs/screenshots/iphone.png" alt="MealLens mobile diary" width="27.4%"></a>
   <p><sub>Desktop and mobile views with demo data. Click either screenshot to enlarge.</sub></p>
 </div>
 
