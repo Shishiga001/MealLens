@@ -1,4 +1,37 @@
-// Local requests stay on llama.cpp; the hosted instance uses only privacy-filtered free models.
+import sharp from 'sharp'
+
+// Groq accepts at most three images. Preserve all five angles as individual
+// panels instead of dropping photos or counting the same serving twice.
+export async function groqImages(images) {
+  if (images.length <= 3) return images
+  const result = []
+  for (let i = 0; i < images.length; i += 2) {
+    if (i + 1 === images.length) {
+      result.push(images[i])
+      break
+    }
+    const panels = await Promise.all(
+      images.slice(i, i + 2).map((url) =>
+        sharp(Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'), {
+          limitInputPixels: 16000000,
+        })
+          .resize(640, 640, { fit: 'contain', background: '#ffffff' })
+          .jpeg()
+          .toBuffer(),
+      ),
+    )
+    const buffer = await sharp({
+      create: { width: 1280, height: 640, channels: 3, background: '#ffffff' },
+    })
+      .composite(panels.map((input, j) => ({ input, left: j * 640, top: 0 })))
+      .jpeg({ quality: 85 })
+      .toBuffer()
+    result.push('data:image/jpeg;base64,' + buffer.toString('base64'))
+  }
+  return result
+}
+
+// Local requests stay on llama.cpp; the hosted instance uses Groq.
 export async function complete({
   endpoint,
   cloud,
@@ -8,8 +41,9 @@ export async function complete({
   prompt,
   signal,
 }) {
-  const key = cloud && process.env.OPENROUTER_API_KEY
+  const key = cloud && process.env.GROQ_API_KEY
   if (cloud && !key) throw Error('Cloud vision is not configured')
+  const views = cloud ? await groqImages(images) : images
   const body = {
     temperature: 0,
     max_tokens: 1100,
@@ -17,8 +51,15 @@ export async function complete({
       {
         role: 'user',
         content: [
-          ...images.map((url) => ({ type: 'image_url', image_url: { url } })),
-          { type: 'text', text: prompt },
+          ...views.map((url) => ({ type: 'image_url', image_url: { url } })),
+          {
+            type: 'text',
+            text:
+              prompt +
+              (views.length < images.length
+                ? ' Some images contain two separate side-by-side photos of the same serving; consider every panel once.'
+                : ''),
+          },
         ],
       },
     ],
@@ -27,19 +68,15 @@ export async function complete({
       json_schema: { name: mode, schema: format },
     },
   }
-  if (cloud)
-    Object.assign(body, {
-      model: 'openrouter/free',
-      reasoning: { enabled: false },
-      provider: {
-        require_parameters: true,
-        data_collection: 'deny',
-        max_price: { prompt: 0, completion: 0, image: 0, request: 0 },
-      },
-    })
+  if (cloud) {
+    body.model = 'qwen/qwen3.8-27b'
+    body.reasoning_effort = 'none'
+    body.max_completion_tokens = body.max_tokens
+    delete body.max_tokens
+  }
   const r = await fetch(
     cloud
-      ? 'https://openrouter.ai/api/v1/chat/completions'
+      ? 'https://api.groq.com/openai/v1/chat/completions'
       : endpoint + '/v1/chat/completions',
     {
       method: 'POST',
@@ -58,10 +95,18 @@ export async function complete({
       // Only record fixed diagnostic categories; never log a user prompt, photo, or key.
       const error = await r.json().catch(() => ({}))
       const msg = String(error.error?.message || '').toLowerCase()
-      if (/data policy|data collection|privacy|zero data retention/.test(msg)) category = 'privacy'
-      else if (/max_price|maximum price|pricing/.test(msg)) category = 'price-filter'
-      else if (/no endpoints|no providers|no available|not found/.test(msg)) category = 'unavailable'
-      else if (/schema|response_format|unsupported parameter|invalid parameter/.test(msg)) category = 'format'
+      if (/data policy|data collection|privacy|zero data retention/.test(msg))
+        category = 'privacy'
+      else if (/max_price|maximum price|pricing/.test(msg))
+        category = 'price-filter'
+      else if (/no endpoints|no providers|no available|not found/.test(msg))
+        category = 'unavailable'
+      else if (
+        /schema|response_format|unsupported parameter|invalid parameter/.test(
+          msg,
+        )
+      )
+        category = 'format'
       else if (r.status === 401 || r.status === 403) category = 'credentials'
       else if (r.status === 429) category = 'rate-limit'
       else if (r.status === 402) category = 'credits'

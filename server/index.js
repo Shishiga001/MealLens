@@ -179,7 +179,7 @@ app.post('/api/ai', limit(12), async (req, res) => {
   if (!local) {
     if (
       env.AI_ENABLED !== '1' ||
-      !env.OPENROUTER_API_KEY ||
+      !env.GROQ_API_KEY ||
       !env.AI_ALLOWED_LOGIN?.trim()
     )
       fail(503)
@@ -310,7 +310,7 @@ app.use((err, req, res, next) => {
 app.listen(port, local ? '127.0.0.1' : env.HOST || '127.0.0.1', () => {
   console.log(origin || 'http://127.0.0.1:' + port)
   const until = Date.parse(env.AI_DIAGNOSTIC_UNTIL || '')
-  if (!local && env.AI_ENABLED === '1' && env.OPENROUTER_API_KEY && Date.now() < until) {
+  if (!local && env.AI_ENABLED === '1' && env.GROQ_API_KEY && Date.now() < until) {
     // Opt-in expiring diagnostic with a synthetic image, not the user's data.
     const image = 'data:image/jpeg;base64,' + readFileSync(new URL('./diagnostic.jpg', import.meta.url)).toString('base64')
     infer({ mode: 'meal', stage: 'quick', images: [image] }, () => {}, false, true)

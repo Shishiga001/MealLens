@@ -1,13 +1,30 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { complete } from '../server/vision-provider.js'
+import sharp from 'sharp'
+const photo = async (i) =>
+  'data:image/jpeg;base64,' +
+  (
+    await sharp({
+      create: {
+        width: 32,
+        height: 32,
+        channels: 3,
+        background: { r: i * 40, g: 100, b: 200 },
+      },
+    })
+      .jpeg()
+      .toBuffer()
+  ).toString('base64')
+const fivePhotos = () =>
+  Promise.all(Array.from({ length: 5 }, (_, i) => photo(i)))
 
-test('cloud route is private, free and retains all photo angles', async (t) => {
-  const oldKey = process.env.OPENROUTER_API_KEY
-  process.env.OPENROUTER_API_KEY = 'synthetic-test-key'
+test('cloud route uses Groq and preserves all five angles', async (t) => {
+  const oldKey = process.env.GROQ_API_KEY
+  process.env.GROQ_API_KEY = 'synthetic-test-key'
   t.after(() => {
-    if (oldKey === undefined) delete process.env.OPENROUTER_API_KEY
-    else process.env.OPENROUTER_API_KEY = oldKey
+    if (oldKey === undefined) delete process.env.GROQ_API_KEY
+    else process.env.GROQ_API_KEY = oldKey
   })
   const calls = []
   t.mock.method(globalThis, 'fetch', async (url, options) => {
@@ -18,38 +35,36 @@ test('cloud route is private, free and retains all photo angles', async (t) => {
     endpoint: 'http://127.0.0.1:8193',
     mode: 'meal',
     format: { type: 'object' },
-    images: Array.from(
-      { length: 5 },
-      (_, i) => 'data:image/jpeg;base64,photo' + i,
-    ),
+    images: await fivePhotos(),
     prompt: 'Analyze the same meal',
   }
   await complete({ ...input, cloud: true })
   const request = calls[0]
-  assert.equal(request.url, 'https://openrouter.ai/api/v1/chat/completions')
+  assert.equal(request.url, 'https://api.groq.com/openai/v1/chat/completions')
   assert.equal(
     request.options.headers.Authorization,
     'Bearer synthetic-test-key',
   )
   assert.equal(request.options.redirect, 'error')
-  assert.equal(request.body.model, 'openrouter/free')
-  assert.equal(request.body.provider.data_collection, 'deny')
-  assert.deepEqual(request.body.provider.max_price, {
-    prompt: 0,
-    completion: 0,
-    image: 0,
-    request: 0,
-  })
-  assert.equal(request.body.provider.require_parameters, true)
-  assert.deepEqual(
-    request.body.messages[0].content.slice(0, 5).map((x) => x.image_url.url),
-    input.images,
-  )
+  assert.equal(request.body.model, 'qwen/qwen3.8-27b')
+  assert.equal(request.body.reasoning_effort, 'none')
+  assert.equal(request.body.max_completion_tokens, 1100)
+  const images = request.body.messages[0].content
+    .filter((x) => x.type === 'image_url')
+    .map((x) => x.image_url.url)
+  assert.equal(images.length, 3)
+  assert.equal(images[2], input.images[4])
+  for (const pair of images.slice(0, 2)) {
+    const m = await sharp(Buffer.from(pair.split(',')[1], 'base64')).metadata()
+    assert.equal(m.width, 1280)
+    assert.equal(m.height, 640)
+  }
+  assert.match(request.body.messages[0].content.at(-1).text, /side-by-side/)
   await complete({ ...input, cloud: false })
   assert.equal(calls[1].url, input.endpoint + '/v1/chat/completions')
   assert.equal(calls[1].options.headers.Authorization, undefined)
   assert.equal(calls[1].body.model, undefined)
-  delete process.env.OPENROUTER_API_KEY
+  delete process.env.GROQ_API_KEY
   await assert.rejects(complete({ ...input, cloud: true }), /not configured/)
   assert.equal(calls.length, 2)
 })
@@ -63,9 +78,9 @@ test('hosted scan requires the allowed authenticated user and returns a matched 
   const preload = `
     const fetchReal = globalThis.fetch;
     globalThis.fetch = async (url, options) => {
-      if (url !== 'https://openrouter.ai/api/v1/chat/completions') return fetchReal(url, options);
+      if (url !== 'https://api.groq.com/openai/v1/chat/completions') return fetchReal(url, options);
       const body = JSON.parse(options.body);
-      if (body.messages[0].content.filter(x => x.type === 'image_url').length !== 5) throw Error('Lost photo angles');
+      if (body.messages[0].content.filter(x => x.type === 'image_url').length !== 3) throw Error('Lost photo angles');
       return Response.json({choices:[{message:{content:JSON.stringify({
         visualSummary:'Cooked rice', neededView:'none',
         items:[{description:'cooked white rice',uncertain:false,wholePieces:0,grams:150}]
@@ -88,7 +103,7 @@ test('hosted scan requires the allowed authenticated user and returns a matched 
         DATABASE_URL: '',
         DB_FILE: ':memory:',
         AI_ENABLED: '1',
-        OPENROUTER_API_KEY: 'synthetic-test-key',
+        GROQ_API_KEY: 'synthetic-test-key',
         AI_ALLOWED_LOGIN: 'owner-test',
       },
       stdio: 'ignore',
@@ -125,9 +140,7 @@ test('hosted scan requires the allowed authenticated user and returns a matched 
   const scan = {
     mode: 'meal',
     stage: 'quick',
-    images: ['AAAA', 'AAAB', 'AAAC', 'AAAD', 'AAAE'].map(
-      (x) => 'data:image/jpeg;base64,' + x,
-    ),
+    images: await fivePhotos(),
   }
   assert.equal((await post('ai', scan)).status, 401)
   const other = await register('other-test')
