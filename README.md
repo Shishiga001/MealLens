@@ -6,11 +6,11 @@
 
 Analyze meals from photos, track calories and macros, and adjust your nutrition to your goals.
 
-[![Release](https://img.shields.io/github/v/release/Shishiga001/MealLens?style=flat-square&color=21573f)](https://github.com/Shishiga001/MealLens/releases/latest)
-[![License](https://img.shields.io/github/license/Shishiga001/MealLens?style=flat-square&color=21573f)](LICENSE)
+[![Release](docs/brand/badges/release.svg)](https://github.com/Shishiga001/MealLens/releases/latest)
+[![License](docs/brand/badges/license.svg)](LICENSE)
 [![Build & tests](https://github.com/Shishiga001/MealLens/actions/workflows/checks.yml/badge.svg)](https://github.com/Shishiga001/MealLens/actions/workflows/checks.yml)
-[![Node.js](https://img.shields.io/badge/Node.js-24%2B-21573f?style=flat-square)](https://nodejs.org/)
-[![PWA](https://img.shields.io/badge/Platform-PWA-21573f?style=flat-square)](#desktop--mobile)
+[![Node.js](docs/brand/badges/node.svg)](https://nodejs.org/)
+[![PWA](docs/brand/badges/platform.svg)](#desktop--mobile)
 
 **English** · [Русский](README.ru.md)
 
