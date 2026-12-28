@@ -25,13 +25,13 @@
 }
 .device-card summary {
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 600;
 }
 .device-card p,
 .draft-status {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8667rem;
   line-height: 1.55;
 }
 .device-card p:last-child {
@@ -44,20 +44,4 @@
 dialog code {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-}
-@media (max-width: 760px) {
-  .shell main {
-    padding-top: max(12px, env(safe-area-inset-top));
-  }
-  input[type='text'],
-  input[type='number'],
-  input[type='password'],
-  input[type='search'],
-  select,
-  textarea {
-    font-size: 16px;
-  }
-  dialog[open] {
-    max-height: calc(100dvh - env(safe-area-inset-top) - 6px);
-  }
 }

@@ -4,6 +4,7 @@ dist/
 .models/
 .data/
 test-results/
+test-results-mobile/
 playwright-report/
 *.log
 *.sqlite*

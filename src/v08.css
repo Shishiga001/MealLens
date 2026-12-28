@@ -42,10 +42,10 @@
   grid-template-columns: 1fr auto auto;
   gap: 6px 12px;
   align-items: center;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .nutrient-row > span:last-of-type {
-  font-size: 12px;
+  font-size: 0.8rem;
   color: var(--muted);
   min-width: 58px;
   text-align: right;
@@ -77,7 +77,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 0.8rem;
   color: var(--muted);
   margin-right: 12px;
 }
@@ -111,11 +111,11 @@
   align-content: space-between;
 }
 .week-shifts small {
-  font-size: 12px;
+  font-size: 0.8rem;
 }
 .week-stat {
   grid-template-columns: minmax(85px, 2fr) repeat(3, minmax(0, 1fr));
-  font-size: 13px;
+  font-size: 0.8667rem;
   border-bottom: 1px solid var(--line);
   padding: 7px 0;
   align-items: center;
@@ -135,7 +135,7 @@
 }
 .plan-delta {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  font-size: 13px;
+  font-size: 0.8667rem;
   color: var(--muted);
 }
 .plan-delta b {
@@ -150,7 +150,7 @@
   border: 0;
   background: transparent;
   color: var(--blue);
-  font-size: 13px;
+  font-size: 0.8667rem;
   padding: 6px 0;
   min-height: 34px;
   margin-top: 5px;
@@ -173,7 +173,7 @@
 .swap-option .summary b,
 .after-menu .summary b,
 .recipe .summary b {
-  font-size: 15px;
+  font-size: 1rem;
 }
 .menu .basket label.check {
   overflow-wrap: anywhere;
@@ -181,13 +181,13 @@
 @media (max-width: 440px) {
   .week-stat,
   .coverage .nutrient-row {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .coverage .nutrient-row {
     gap: 5px 6px;
   }
   .week-shifts b {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .menu .meal-choice {
     padding: 12px;
@@ -197,7 +197,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 0.8rem;
   gap: 6px;
   color: var(--muted);
 }
@@ -205,7 +205,7 @@
   color: var(--ink);
   display: block;
   font-weight: 620;
-  font-size: 15px;
+  font-size: 1rem;
 }
 .row-macros {
   display: block;

@@ -124,13 +124,23 @@ export function DiaryRow({ entry: e }) {
     <div
       className="diary-row"
       onTouchStart={(ev) => {
-        start.current = ev.touches[0]
+        const touch = ev.touches[0]
+        start.current =
+          ev.touches.length === 1 &&
+          touch.clientX > 24 &&
+          touch.clientX < window.innerWidth - 24
+            ? touch
+            : null
         suppress.current = false
+      }}
+      onTouchCancel={() => {
+        start.current = null
       }}
       onTouchEnd={(ev) => {
         const a = start.current,
           b = ev.changedTouches[0]
         if (
+          ev.touches.length ||
           !a ||
           !b ||
           Math.abs(a.clientY - b.clientY) > 35 ||
@@ -154,7 +164,6 @@ export function DiaryRow({ entry: e }) {
           <small>
             {e.time} · {fmt(mass(e.items), 1)} {g}
           </small>
-          <br />
           <b>{e.name || e.items.map((x) => title(x, en)).join(', ')}</b>
           <small className="entry-macros">
             {t('Б / Ж / У', 'P / F / C')} ·{' '}
@@ -199,14 +208,11 @@ export function CalendarStrip() {
           <Button
             key={d}
             title={d}
+            aria-current={d === now ? 'date' : undefined}
             aria-pressed={day === d}
             onClick={() => setDay(d)}
           >
-            <small>
-              {d === now
-                ? t('Сегодня', 'Today')
-                : weekday.format(new Date(d + 'T12:00:00'))}
-            </small>
+            <small>{weekday.format(new Date(d + 'T12:00:00'))}</small>
             <b>{d.slice(-2)}</b>
             <i className={counts.has(d) ? 'has-log' : ''} />
           </Button>

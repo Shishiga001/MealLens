@@ -9,7 +9,7 @@ import {
   Camera,
 } from 'lucide-react'
 import { mentioned } from './photo-cues'
-import { Button, Field, fmt, useApp } from './ui'
+import { Button, Choice, Field, fmt, useApp } from './ui'
 import { byId, title, line, mass, range, sum } from './nutrition'
 import {
   platePortion,
@@ -344,7 +344,7 @@ function Extra({ kind, items, setItems }) {
         {(current || skip) && <Check size={16} />}
       </div>
       {choices.length > 1 && (
-        <select
+        <Choice
           aria-label={question}
           value={food.id}
           onChange={(e) => {
@@ -364,7 +364,7 @@ function Extra({ kind, items, setItems }) {
               {title(byId[id], en)}
             </option>
           ))}
-        </select>
+        </Choice>
       )}
       <div className="dose">
         <Button aria-pressed={skip} onClick={() => setSize(0)}>

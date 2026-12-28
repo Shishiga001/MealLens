@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useRef, useEffect } from 'react'
-import { X } from 'lucide-react'
+import { X, ChevronDown } from 'lucide-react'
 export const AppContext = createContext({})
 export const useApp = () => useContext(AppContext)
 export const fmt = (n, d = 0) =>
@@ -18,6 +18,7 @@ export function Button({ icon: Icon, children, title, ...props }) {
 }
 export function Modal({ title, children, onClose }) {
   const ref = useRef()
+  const { t } = useApp()
   useEffect(() => {
     const el = ref.current
     el.showModal()
@@ -32,19 +33,50 @@ export function Modal({ title, children, onClose }) {
         onClose()
       }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose()
+        if (e.target !== ref.current) return
+        const { left, right, top, bottom } = ref.current.getBoundingClientRect()
+        if (
+          e.clientX < left ||
+          e.clientX > right ||
+          e.clientY < top ||
+          e.clientY > bottom
+        )
+          onClose()
       }}
     >
       <div className="dialogbody">
         <header>
           <h2>{title}</h2>
-          <Button className="icon" title="×" icon={X} onClick={onClose} />
+          <Button
+            className="icon"
+            title={t('Закрыть', 'Close')}
+            icon={X}
+            onClick={onClose}
+          />
         </header>
         {children}
       </div>
     </dialog>
   )
 }
+// Keep the platform picker (including keyboard and VoiceOver) and let the
+// chosen label wrap instead of relying on a single-line select renderer.
+export function Choice({ children, ...props }) {
+  const options = React.Children.toArray(children)
+  const current = options.find(
+    (opt) => String(opt.props.value) === String(props.value),
+  )
+  return (
+    <span className="choice">
+      <span aria-hidden="true" className="choice-value">
+        <span>{(current ?? options[0])?.props.children}</span>
+        <ChevronDown size={16} />
+      </span>
+      <select {...props}>{children}</select>
+    </span>
+  )
+}
+
 export function Field({ label, value, onChange, options, ...props }) {
   const bind = {
     value: value ?? '',
@@ -54,19 +86,20 @@ export function Field({ label, value, onChange, options, ...props }) {
           ? Number(e.target.value)
           : e.target.value,
       ),
+    inputMode: props.type === 'number' ? 'decimal' : undefined,
     ...props,
   }
   return (
     <label>
       {label}
       {options ? (
-        <select {...bind}>
+        <Choice {...bind}>
           {options.map(([k, v]) => (
             <option key={k} value={k}>
               {v}
             </option>
           ))}
-        </select>
+        </Choice>
       ) : (
         <input {...bind} />
       )}
@@ -79,6 +112,7 @@ export function Tabs({ values, value, set }) {
       {values.map((v, i) => (
         <Button
           key={i}
+          aria-pressed={value === i}
           className={value === i ? 'chosen' : ''}
           onClick={() => set(i)}
         >

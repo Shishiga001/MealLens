@@ -593,6 +593,15 @@ export function Analytics() {
     v == null ? [] : [{ x: x(i), y: y(v) }],
   )
   const coords = points.map((p) => p.x + ',' + p.y).join(' ')
+  const [selected, selectPoint] = useState(null)
+  const recorded = series.flatMap((v, i) => (v == null ? [] : [i]))
+  const rangeKey = [day, count, metric].join('/')
+  const index =
+    selected?.key === rangeKey && recorded.includes(selected.i)
+      ? selected.i
+      : recorded.at(-1)
+  const point = recorded.indexOf(index)
+  const pickPoint = (i) => selectPoint({ key: rangeKey, i })
   const csv = () =>
     download(
       'meallens-' + day + '.csv',
@@ -638,7 +647,29 @@ export function Analytics() {
         />
         {values.length ? (
           <>
-            <svg className={'chart metric-' + metric} viewBox="0 0 700 225">
+            <svg
+              className={'chart metric-' + metric}
+              viewBox="0 0 700 225"
+              role="img"
+              aria-label={metric === 4 ? t('Вес', 'Weight') : names[metric]}
+              onClick={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect()
+                const px = ((event.clientX - rect.left) / rect.width) * 700
+                pickPoint(
+                  recorded.reduce((a, b) =>
+                    Math.abs(x(a) - px) < Math.abs(x(b) - px) ? a : b,
+                  ),
+                )
+              }}
+            >
+              <line
+                x1={x(index)}
+                x2={x(index)}
+                y1="20"
+                y2="195"
+                stroke="var(--plot)"
+                opacity=".4"
+              />
               <defs>
                 <linearGradient id="chart-shade" x1="0" x2="0" y1="0" y2="1">
                   <stop stopColor="var(--plot)" stopOpacity=".25" />
@@ -708,7 +739,7 @@ export function Analytics() {
                     <circle
                       cx={x(i)}
                       cy={y(v)}
-                      r={count > 30 ? 2 : 5}
+                      r={index === i ? 8 : count > 30 ? 2 : 5}
                       fill="var(--plot)"
                       stroke="var(--panel)"
                       strokeWidth={count > 30 ? 0 : 2}
@@ -719,7 +750,7 @@ export function Analytics() {
                     </circle>
                     {count < 10 && (
                       <text
-                        x={Math.min(674, Math.max(28, x(i)))}
+                        x={Math.min(652, Math.max(48, x(i)))}
                         y={y(v) - 13}
                         fill="currentColor"
                         textAnchor="middle"
@@ -731,6 +762,30 @@ export function Analytics() {
                 ),
               )}
             </svg>
+            <div className="between chart-reader">
+              <Button
+                className="icon"
+                disabled={point <= 0}
+                title={t('Предыдущее значение', 'Previous value')}
+                onClick={() => pickPoint(recorded[point - 1])}
+              >
+                ‹
+              </Button>
+              <output aria-live="polite">
+                <small>{days[index].date}</small>
+                <b>
+                  {fmt(series[index], 1)} {unit}
+                </b>
+              </output>
+              <Button
+                className="icon"
+                disabled={point === recorded.length - 1}
+                title={t('Следующее значение', 'Next value')}
+                onClick={() => pickPoint(recorded[point + 1])}
+              >
+                ›
+              </Button>
+            </div>
             <div className="between">
               <small>{days[0].date}</small>
               <small>{day}</small>

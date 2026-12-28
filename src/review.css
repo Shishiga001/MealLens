@@ -21,7 +21,7 @@
 }
 .match-choices button {
   min-height: 36px;
-  font-size: 13px;
+  font-size: 0.8667rem;
   padding: 8px 10px;
   text-align: left;
 }
@@ -62,12 +62,13 @@
   position: absolute;
   width: 52px;
   height: 52px;
-  bottom: -4px;
-  right: -5px;
+  bottom: 0;
+  right: 0;
   border-radius: 16px;
   border: 3px solid var(--panel);
 }
 .scan-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -79,17 +80,17 @@
   line-height: 1.32;
 }
 .scan-totals span {
-  font-size: 13px;
+  font-size: 0.8667rem;
   font-weight: 600;
   color: var(--accent);
 }
 .scan-totals strong {
-  font-size: 30px;
+  font-size: 2rem;
   font-weight: 670;
   letter-spacing: -0.035em;
 }
 .scan-totals em {
-  font-size: 16px;
+  font-size: 1.0667rem;
   font-weight: 550;
   font-style: normal;
   letter-spacing: 0;
@@ -106,7 +107,7 @@
 .scan-result summary,
 .portion-options summary,
 .review-checks summary {
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 580;
   cursor: pointer;
   list-style: none;
@@ -130,7 +131,7 @@
   margin-bottom: 8px;
 }
 .ingredient .portion-options summary {
-  font-size: 13px;
+  font-size: 0.8667rem;
   color: var(--accent);
 }
 .ingredient .portion-options {
@@ -150,7 +151,7 @@
 .certainty {
   border-radius: 18px;
   background: var(--tint);
-  font-size: 12px;
+  font-size: 0.8rem;
   font-weight: 550;
   color: var(--accent);
   padding: 4px 9px;
@@ -169,7 +170,7 @@
 .previous-match {
   padding: 7px 10px;
   text-align: left;
-  font-size: 13px;
+  font-size: 0.8667rem;
   overflow-wrap: anywhere;
   justify-content: flex-start;
   color: var(--violet);
@@ -187,7 +188,7 @@
   background: var(--panel);
 }
 .review-checks summary {
-  font-size: 16px;
+  font-size: 1.0667rem;
 }
 .review-checks summary svg,
 .plate-control summary svg {
@@ -197,14 +198,14 @@
 .extra {
   border-top: 1px solid var(--line);
   padding: 12px 0 4px;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .extra svg {
   color: var(--accent);
 }
 .dose button {
   flex: 1;
-  font-size: 13px;
+  font-size: 0.8667rem;
   gap: 1px;
   flex-direction: column;
   background: var(--panel);
@@ -216,7 +217,7 @@
   background: var(--tint);
 }
 .dose small {
-  font-size: 12px;
+  font-size: 0.8rem;
 }
 .ingredient .plate-control input[type='number'] {
   width: 100%;
@@ -239,15 +240,15 @@
     height: 94px;
   }
   .scan-photo button + button {
-    width: 41px;
-    height: 41px;
+    width: 44px;
+    height: 44px;
   }
   .scan-totals strong {
-    font-size: 24px;
+    font-size: 1.6rem;
   }
   .scan-totals small,
   .scan-totals span {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .ingredient input[type='number'] {
     width: 72px;
@@ -263,13 +264,13 @@
   .weigh button {
     flex: 1 1 124px;
     padding: 10px 6px;
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .extra select {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .review-checks summary {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .dose {
     gap: 5px;
@@ -305,7 +306,7 @@
 .scan-photo.mosaic {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: clamp(72px, 21vw, 112px);
+  width: clamp(92px, 23vw, 112px);
   gap: 4px;
 }
 .scan-photo.mosaic button {
@@ -372,7 +373,7 @@
   border: 1px solid var(--glow-line);
 }
 .question-card h3 {
-  font-size: 17px;
+  font-size: 1.1333rem;
   line-height: 1.45;
   margin: 0;
 }
@@ -381,7 +382,7 @@
   align-items: center;
   gap: 6px;
   color: var(--violet);
-  font-size: 13px;
+  font-size: 0.8667rem;
   font-weight: 650;
 }
 .exchange b {
@@ -390,7 +391,7 @@
   color: var(--accent);
   border-radius: 15px 15px 4px 15px;
   padding: 8px 14px;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .choices button {
   border-radius: 22px;

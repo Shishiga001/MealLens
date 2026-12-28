@@ -1,5 +1,5 @@
 import { mentioned } from './photo-cues'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, Sparkles, Check } from 'lucide-react'
 import { Button, useApp } from './ui'
 
@@ -121,9 +121,13 @@ export function Dialogue({
   const last = q && !next([...history, { question: q, value: '?' }])
   const unit = plate ? t(' см', ' cm') : numeric ? t(' г', ' g') : ''
   const unknown = t('Не знаю', 'Not sure')
-  useEffect(() => {
-    document.querySelector('dialog')?.scrollTo(0, 0)
-  }, [history])
+  const question = useRef(null)
+  useLayoutEffect(() => {
+    const card = question.current
+    if (!history.length) card.closest('dialog')?.scrollTo(0, 0)
+    else card.scrollIntoView({ block: 'start' })
+    if (warning) card.nextElementSibling?.scrollIntoView({ block: 'nearest' })
+  }, [history, warning, busy])
   const send = (rows) => {
     submit(true)
     finish(rows.map(({ kind, value }) => ({ kind, value })))
@@ -169,7 +173,7 @@ export function Dialogue({
           ))}
         </div>
       )}
-      <section className="question-card" aria-live="polite">
+      <section ref={question} className="question-card" aria-live="polite">
         <div className="ai-sign">
           <Sparkles size={16} /> MealLens AI
         </div>

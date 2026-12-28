@@ -25,6 +25,7 @@ jobs:
           npm test
           npm run build
           npx cap sync ios
+          npm run check:ios
       - name: Build unsigned iPhone app
         run: |
           xcodebuild -version

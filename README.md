@@ -90,6 +90,7 @@ See [cloud deployment and synchronization](docs/cloud.md).
 |---|---|
 | [Full user guide (RU)](GUIDE.ru.md) | Detailed setup, local models, usage and troubleshooting |
 | [Architecture](docs/ARCHITECTURE.md) | Application structure, data and privacy |
+| [Mobile interface checks](docs/mobile-audit.md) | Chromium and WebKit tests, iOS build checks and device checklist (in Russian) |
 | [Recognition benchmark](docs/accuracy10.md) | Evaluation methods and results |
 | [Deployment](docs/cloud.md) | Server, connectivity and synchronization |
 | [Updates & backups](docs/v10.md) | Upgrade and data backup instructions |

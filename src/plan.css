@@ -49,7 +49,7 @@
 }
 .step-title h2,
 .plan-card h2 {
-  font-size: clamp(17px, 3vw, 21px);
+  font-size: clamp(1.1333rem, 3vw, 1.4rem);
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
@@ -92,7 +92,7 @@
   color: var(--muted);
 }
 .goals-grid b {
-  font-size: 14px;
+  font-size: 0.9333rem;
   line-height: 1.2;
   font-weight: 650;
   display: block;
@@ -102,7 +102,7 @@
   line-height: 1.36;
   display: block;
   margin-top: 5px;
-  font-size: 12px;
+  font-size: 0.8rem;
 }
 .goals-grid button[aria-pressed='true'],
 .week-keys button[aria-pressed='true'] {
@@ -124,14 +124,14 @@
 }
 .notice {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8667rem;
 }
 .notice p,
 .method p {
   margin: 6px 0;
 }
 .method {
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .week-keys,
 .plan-numbers,
@@ -143,7 +143,7 @@
 }
 .week-keys button {
   padding: 4px;
-  font-size: 13px;
+  font-size: 0.8667rem;
   border-radius: 11px;
   background: var(--panel);
 }
@@ -161,10 +161,10 @@
   color: var(--ink);
   font-weight: 660;
   letter-spacing: -0.025em;
-  font-size: 19px;
+  font-size: 1.2667rem;
 }
 .plan-numbers em {
-  font-size: 12px;
+  font-size: 0.8rem;
   font-style: normal;
   font-weight: 500;
 }
@@ -172,7 +172,7 @@
 .energy-strip span,
 .trend-weeks small,
 .weight-head span {
-  font-size: 12px;
+  font-size: 0.8rem;
   color: var(--muted);
   display: block;
 }
@@ -186,7 +186,7 @@
 }
 .energy-strip b,
 .trend-weeks b {
-  font-size: 15px;
+  font-size: 1rem;
 }
 .plan-card {
   padding: 20px 24px;
@@ -205,7 +205,7 @@
 .setup-cta {
   color: var(--accent);
   background: var(--tint);
-  font-size: 14px;
+  font-size: 0.9333rem;
   padding: 10px 14px;
 }
 .setup-cta {
@@ -260,7 +260,7 @@
   }
   .plan-numbers b,
   .weight-head b {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
   .plan-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -273,7 +273,7 @@
     padding: 10px;
   }
   .week-keys button {
-    font-size: 12px;
+    font-size: 0.8rem;
     padding: 0;
   }
   .trend-weeks > div {
@@ -284,7 +284,7 @@
     padding: 10px;
   }
   .plan-footer button {
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -359,7 +359,7 @@
 }
 .calendar-plan small {
   display: block;
-  font-size: 12px;
+  font-size: 0.8rem;
 }
 .schedule-row {
   display: flex;
@@ -381,9 +381,9 @@
 }
 @media (max-width: 390px) {
   .schedule-row {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .calendar-plan .schedule-row small {
-    font-size: 10px;
+    font-size: 0.6667rem;
   }
 }

@@ -8,6 +8,8 @@ import './v05.css'
 import './quick.css'
 import './v08.css'
 import './v09.css'
+import './mobile.css'
+import { useViewport } from './viewport'
 import { SaveMeal } from './quick.jsx'
 import { CalendarStrip, DiaryRow, Draft, PortionEdit } from './diary'
 import { Profile } from './profile'
@@ -59,6 +61,7 @@ import { Editor, Library, jpeg } from './editor'
 import { Settings, Analytics, Measures, Account, History } from './personal'
 import { Coach, tip } from './coach'
 function App() {
+  useViewport()
   const { state, user, status } = useStore()
   const [en, language] = useState(localStorage.lang === 'en'),
     [light, theme] = useState(localStorage.orchardTheme !== 'dark')
@@ -284,7 +287,7 @@ function App() {
               <span className="brand-mark" aria-hidden="true" />
               MealLens
             </button>
-            <nav>
+            <nav aria-label={t('Разделы', 'Sections')}>
               {nav.map(({ Icon, name }, i) => (
                 <React.Fragment key={i}>
                   {i === 2 && (
@@ -296,12 +299,21 @@ function App() {
                     />
                   )}
                   <Button
+                    aria-label={name}
                     aria-current={page === i ? 'page' : undefined}
                     className={page === i ? 'active' : ''}
                     icon={Icon}
                     onClick={() => go(i)}
                   >
-                    {name}
+                    <span className="nav-full">{name}</span>
+                    <span className="nav-short">
+                      {
+                        t(
+                          ['День', 'Еда', 'Итоги', 'ИИ'],
+                          ['Diary', 'Foods', 'Stats', 'AI'],
+                        )[i]
+                      }
+                    </span>
                   </Button>
                 </React.Fragment>
               ))}
@@ -553,7 +565,11 @@ function Balance() {
           />
         </svg>
         <Flame className="fire" fill="currentColor" />
-        <strong>{fmt(Math.abs(remain))}</strong>
+        <strong
+          className={Math.abs(remain) >= 10000 ? 'wide-value' : undefined}
+        >
+          {fmt(Math.abs(remain))}
+        </strong>
         <span>
           {trackingOnly
             ? t('ккал съедено', 'kcal eaten')

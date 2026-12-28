@@ -12,6 +12,8 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "dev": "vite",
     "e2e": "playwright test",
+    "check:ios": "node scripts/check-ios.js",
+    "test:mobile": "playwright test --config playwright.mobile.config.js",
     "ai": "node --env-file-if-exists=.env scripts/model.js",
     "launch": "node --env-file-if-exists=.env scripts/launch.js",
     "worker": "node --env-file-if-exists=.env --env-file=.env.worker scripts/worker.js"

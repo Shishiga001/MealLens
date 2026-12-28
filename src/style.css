@@ -2,15 +2,14 @@
   box-sizing: border-box;
 }
 :root {
-  font:
-    15px 'Onest Variable',
-    system-ui,
-    sans-serif;
+  font-size: 93.75%;
+  font-family: 'Onest Variable', system-ui, sans-serif;
   font-synthesis: none;
 }
 a {
   color: inherit;
 }
+html:has(dialog[open]),
 body:has(dialog[open]) {
   overflow: hidden;
 }
@@ -117,7 +116,7 @@ button,
   padding: 10px 16px;
   border: 1px solid var(--line);
   border-radius: 13px;
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 580;
   line-height: 1.4;
   background: var(--input);
@@ -169,7 +168,7 @@ h2 svg {
   background: none !important;
   border: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8667rem;
   min-height: 28px;
   gap: 7px;
 }
@@ -187,7 +186,7 @@ p {
 }
 
 h1 {
-  font-size: clamp(28px, 2.7vw, 39px);
+  font-size: clamp(1.8667rem, 2.7vw, 2.6rem);
   font-weight: 650;
   line-height: 1.23;
   letter-spacing: -0.03em;
@@ -197,12 +196,12 @@ h2 {
   align-items: center;
   gap: 10px;
   font-weight: 640;
-  font-size: clamp(22px, 1.8vw, 26px);
+  font-size: clamp(1.4667rem, 1.8vw, 1.7333rem);
   letter-spacing: -0.028em;
   line-height: 1.35;
 }
 h3 {
-  font-size: 18px;
+  font-size: 1.2rem;
   font-weight: 640;
   letter-spacing: -0.02em;
 }
@@ -216,7 +215,7 @@ small {
   display: block;
   color: var(--muted);
   line-height: 1.5;
-  font-size: 13px;
+  font-size: 0.8667rem;
   font-weight: 440;
   overflow-wrap: anywhere;
 }
@@ -262,7 +261,7 @@ aside {
 .masthead,
 .wrap {
   max-width: 1180px;
-  width: calc(100% - var(--edge) * 2);
+  width: 100%;
   margin-inline: auto;
 }
 .masthead,
@@ -290,7 +289,7 @@ nav button,
   color: inherit;
 }
 .brand {
-  font-size: 30px;
+  font-size: 2rem;
   font-weight: 750;
   letter-spacing: -0.05em;
   gap: 8px;
@@ -314,7 +313,7 @@ nav button {
   color: var(--muted);
   gap: 9px;
   font-weight: 540;
-  font-size: 15px;
+  font-size: 1rem;
   min-height: 43px;
   padding: 10px clamp(11px, 1.2vw, 20px);
   border-radius: 24px;
@@ -363,7 +362,7 @@ nav .mobileadd {
   background: var(--tint);
   color: var(--accent);
   font-weight: 780;
-  font-size: 17px;
+  font-size: 1.1333rem;
 }
 .utilities .sync {
   font-size: 0;
@@ -393,7 +392,7 @@ nav .mobileadd {
 .tools button {
   min-height: 46px;
   padding: 12px 21px;
-  font-size: 14px;
+  font-size: 0.9333rem;
   gap: 10px;
   border-radius: 30px;
 }
@@ -411,7 +410,7 @@ nav .mobileadd {
   border-radius: 42px;
   padding: 3px 4px;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .datebar .icon {
   border-radius: 50%;
@@ -432,7 +431,7 @@ nav .mobileadd {
   flex-direction: row;
   gap: 8px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 650;
   color: var(--ink);
 }
@@ -543,7 +542,7 @@ nav .mobileadd {
   margin-top: -3px;
 }
 .ring strong {
-  font-size: clamp(34px, 3.55vw, 52px);
+  font-size: clamp(2.2667rem, 3.55vw, 3.4667rem);
   font-weight: 680;
   line-height: 1.2;
   letter-spacing: -0.045em;
@@ -552,14 +551,14 @@ nav .mobileadd {
 }
 .ring span {
   color: var(--balance-muted);
-  font-size: clamp(12px, 1vw, 15px);
+  font-size: clamp(0.8rem, 1vw, 1rem);
   font-weight: 460;
 }
 .macros {
   width: 31%;
   display: grid;
   gap: clamp(14px, 1.3vw, 20px);
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 550;
   line-height: 1.25;
 }
@@ -578,7 +577,7 @@ nav .mobileadd {
   font-weight: 450;
 }
 .eaten {
-  font-size: 18px;
+  font-size: 1.2rem;
   margin-bottom: 3px;
 }
 .m0 {
@@ -630,7 +629,7 @@ nav .mobileadd {
 }
 .mealhead .textbtn {
   color: var(--accent);
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 650;
   gap: 8px;
 }
@@ -671,12 +670,12 @@ nav .mobileadd {
   transform: rotate(-6deg);
 }
 .mealname b {
-  font-size: 17px;
+  font-size: 1.1333rem;
   font-weight: 630;
   letter-spacing: -0.015em;
 }
 .mealname small {
-  font-size: 14px;
+  font-size: 0.9333rem;
   margin-top: 3px;
 }
 .addmeal {
@@ -771,14 +770,14 @@ nav .mobileadd {
   stroke-width: 1.7;
 }
 .water header span {
-  font-size: 15px;
+  font-size: 1rem;
   color: var(--blue);
   font-weight: 550;
   white-space: nowrap;
 }
 .water b {
   color: var(--ink);
-  font-size: 18px;
+  font-size: 1.2rem;
 }
 .waves {
   position: absolute;
@@ -818,7 +817,7 @@ nav .mobileadd {
 }
 .waterbtn .drink {
   flex: 1;
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 630;
 }
 .waterbtn button:hover {
@@ -850,12 +849,12 @@ nav .mobileadd {
   color: var(--violet);
 }
 .advice h2 {
-  font-size: clamp(22px, 1.75vw, 26px);
+  font-size: clamp(1.4667rem, 1.75vw, 1.7333rem);
 }
 .advice p {
   width: 66%;
   line-height: 1.6;
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 520;
   text-wrap: pretty;
 }
@@ -864,7 +863,7 @@ nav .mobileadd {
   align-items: center;
   gap: 5px;
   margin-top: auto;
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 620;
 }
 .advice:hover span {
@@ -925,7 +924,7 @@ label {
   flex-direction: column;
   gap: 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8667rem;
   font-weight: 600;
 }
 input,
@@ -937,7 +936,7 @@ select {
   border-radius: 12px;
   padding: 11px 12px;
   min-height: 44px;
-  font-size: 15px;
+  font-size: 1rem;
   max-width: 100%;
 }
 input[type='checkbox'] {
@@ -951,7 +950,7 @@ input[type='checkbox'] {
   align-items: center;
   cursor: pointer;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .fields {
   display: grid;
@@ -964,8 +963,7 @@ input[type='checkbox'] {
 .tabs {
   display: flex;
   gap: 4px;
-  overflow: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
   background: var(--input);
   border-radius: 13px;
   padding: 4px;
@@ -977,9 +975,8 @@ input[type='checkbox'] {
   min-height: 34px;
   padding: 7px 12px;
   flex: auto;
-  font-size: 13px;
-  white-space: nowrap;
-  min-width: max-content;
+  font-size: 0.8667rem;
+  white-space: normal;
   border-radius: 10px;
 }
 .tabs .chosen {
@@ -997,7 +994,7 @@ input[type='checkbox'] {
   border-radius: 15px;
 }
 .summary b {
-  font-size: 15px;
+  font-size: 1rem;
 }
 .summary div:first-child b {
   color: var(--accent);
@@ -1007,7 +1004,7 @@ input[type='checkbox'] {
   background: var(--input);
   padding: 13px;
   border-radius: 13px;
-  font-size: 14px;
+  font-size: 0.9333rem;
   overflow-wrap: anywhere;
 }
 .warning {
@@ -1038,7 +1035,7 @@ input[type='checkbox'] {
   color: var(--muted);
 }
 .search input {
-  padding: 12px 44px;
+  padding: 12px 10px 12px 41px;
 }
 .foodinfo {
   display: block;
@@ -1059,10 +1056,10 @@ input[type='checkbox'] {
   margin: -10px 0;
 }
 .ingredient small {
-  font-size: 12px;
+  font-size: 0.8rem;
 }
 .editor-note {
-  font-size: 13px;
+  font-size: 0.8667rem;
 }
 .gold svg {
   fill: #f4b545;
@@ -1082,7 +1079,7 @@ input[type='checkbox'] {
   width: 85px;
 }
 .ingredient select {
-  font-size: 13px;
+  font-size: 0.8667rem;
   min-height: 35px;
   padding: 7px;
 }
@@ -1107,7 +1104,7 @@ input[type='checkbox'] {
 }
 .toast {
   position: fixed;
-  bottom: 95px;
+  bottom: calc(var(--nav-height, 0px) + 14px);
   left: 50%;
   transform: translateX(-50%);
   background: var(--ink);
@@ -1124,7 +1121,7 @@ input[type='checkbox'] {
 code {
   max-height: 120px;
   overflow: auto;
-  font-size: 12px;
+  font-size: 0.8rem;
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -1144,10 +1141,10 @@ code {
   background: var(--action);
 }
 .library .foodinfo b {
-  font-size: 15px;
+  font-size: 1rem;
 }
 .library .foodinfo small {
-  font-size: 12px;
+  font-size: 0.8rem;
 }
 .library .food {
   padding-block: 15px;
@@ -1176,12 +1173,12 @@ code {
   background: var(--accent);
 }
 .streak strong {
-  font-size: 42px;
+  font-size: 2.8rem;
   font-weight: 660;
   letter-spacing: -0.035em;
 }
 .streak span {
-  font-size: 20px;
+  font-size: 1.3333rem;
   color: var(--muted);
 }
 .analytics .summary {
@@ -1197,7 +1194,7 @@ code {
   padding: 14px;
 }
 .analytics .summary > div b {
-  font-size: 17px;
+  font-size: 1.1333rem;
 }
 .analytics .summary > div small {
   display: flex;
@@ -1238,7 +1235,7 @@ code {
   place-items: center;
   min-height: 145px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.9333rem;
   text-align: center;
   padding: 15px;
 }
@@ -1264,7 +1261,7 @@ code {
 }
 .topics button {
   min-height: 35px;
-  font-size: 13px;
+  font-size: 0.8667rem;
   border-radius: 20px;
   padding: 7px 12px;
   background: var(--panel);
@@ -1292,7 +1289,7 @@ code {
   padding-inline: 8px;
 }
 .menu .row b {
-  font-size: 14px;
+  font-size: 0.9333rem;
   min-width: 0;
 }
 .menu .summary {
@@ -1302,7 +1299,7 @@ code {
   flex-wrap: wrap;
 }
 .dialogbody > header h2 {
-  font-size: 23px;
+  font-size: 1.5333rem;
 }
 .dialogbody .tabs .chosen,
 .panel .tabs .chosen {
@@ -1327,7 +1324,7 @@ code {
     width: 18%;
   }
   .ring strong {
-    font-size: clamp(35px, 3vw, 46px);
+    font-size: clamp(2.3333rem, 3vw, 3.0667rem);
   }
   .macros {
     gap: 13px;
@@ -1356,7 +1353,7 @@ code {
     min-height: 171px;
   }
   .advice p {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
 }
 @media (max-width: 980px) {
@@ -1373,7 +1370,7 @@ code {
     grid-template-columns: 1fr;
   }
   .library > .wraprow button {
-    font-size: 13px;
+    font-size: 0.8667rem;
     flex: auto;
     padding-inline: 10px;
   }
@@ -1381,10 +1378,10 @@ code {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .analytics .summary > div b {
-    font-size: 15px;
+    font-size: 1rem;
   }
   .dialogbody > header h2 {
-    font-size: 20px;
+    font-size: 1.3333rem;
   }
 }
 @media (max-width: 1100px) {
@@ -1392,7 +1389,7 @@ code {
     --edge: 28px;
   }
   nav button {
-    font-size: 14px;
+    font-size: 0.9333rem;
     padding: 9px 11px;
     gap: 6px;
   }
@@ -1412,7 +1409,7 @@ code {
     padding-inline: 16px;
   }
   .date {
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
   .datebar {
     gap: 2px;
@@ -1423,10 +1420,10 @@ code {
   }
   .macros {
     width: 32%;
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .eaten {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
   .columns {
     grid-template-columns: 1.28fr 1fr;
@@ -1442,7 +1439,7 @@ code {
     min-height: 194px;
   }
   .advice p {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .glasses {
     margin: 18px 0;
@@ -1456,14 +1453,14 @@ code {
     display: none;
   }
   .brand {
-    font-size: 25px;
+    font-size: 1.6667rem;
     gap: 6px;
   }
   .brand-mark {
     width: 30px;
   }
   nav button {
-    font-size: 13px;
+    font-size: 0.8667rem;
     padding: 9px;
     min-height: 39px;
   }
@@ -1485,7 +1482,7 @@ code {
     gap: 12px;
   }
   h1 {
-    font-size: 30px;
+    font-size: 2rem;
   }
   .datebar {
     background: none;
@@ -1507,7 +1504,7 @@ code {
   }
   .tools button {
     min-height: 41px;
-    font-size: 13px;
+    font-size: 0.8667rem;
     padding: 10px 13px;
   }
   .balance {
@@ -1519,7 +1516,7 @@ code {
     right: -9%;
   }
   .macros {
-    font-size: 13px;
+    font-size: 0.8667rem;
     width: 33%;
     gap: 12px;
   }
@@ -1537,14 +1534,14 @@ code {
     padding-inline: 18px;
   }
   .mealhead .textbtn {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .water,
   .advice {
     padding: 19px;
   }
   .water header span {
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
   .advice p {
     width: 66%;
@@ -1557,7 +1554,8 @@ code {
     bottom: -4%;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 800px),
+  (pointer: coarse) and (max-height: 500px) and (max-width: 960px) {
   .shell {
     --edge: 17px;
   }
@@ -1579,7 +1577,7 @@ code {
     height: 35px;
   }
   .brand {
-    font-size: 26px;
+    font-size: 1.7333rem;
   }
   nav {
     position: fixed;
@@ -1587,13 +1585,14 @@ code {
     z-index: 3;
     display: grid;
     grid-template-columns: 1fr 1fr 0.8fr 1fr 1fr;
-    padding: 9px 7px max(9px, env(safe-area-inset-bottom));
+    padding: 7px max(5px, var(--safe-right)) max(7px, var(--safe-bottom))
+      max(5px, var(--safe-left));
     background: var(--side);
     box-shadow: 0 -4px 20px #2b382809;
     border-top: 1px solid var(--line);
   }
   nav button {
-    font-size: clamp(10px, 2.85vw, 12px);
+    font-size: clamp(0.6667rem, 2.85vw, 0.8rem);
     gap: 4px;
     flex-direction: column;
     white-space: nowrap;
@@ -1626,7 +1625,7 @@ code {
     height: 26px;
   }
   .wrap {
-    padding: 20px 0 calc(97px + env(safe-area-inset-bottom));
+    padding: 16px 0 calc(20px + var(--nav-height, 97px));
   }
   .tools .primary {
     display: none;
@@ -1648,15 +1647,19 @@ code {
     display: contents;
   }
   h1 {
-    font-size: 28px;
+    font-size: 1.8667rem;
   }
-  .top:has(.datebar) {
-    padding-bottom: 42px;
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 10px;
   }
   .datebar {
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    white-space: normal;
   }
   .balance {
     gap: 4%;
@@ -1668,7 +1671,7 @@ code {
     min-width: 146px;
   }
   .ring strong {
-    font-size: 32px;
+    font-size: 2.1333rem;
   }
   .macros {
     width: 35%;
@@ -1680,10 +1683,10 @@ code {
     grid-template-columns: 1fr 1fr;
   }
   .mealname b {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
   .mealname small {
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
   .meal {
     padding: 9px 0;
@@ -1703,7 +1706,7 @@ code {
     gap: 10px;
   }
   .advice p {
-    font-size: 13px;
+    font-size: 0.8667rem;
     width: 66%;
   }
   .glasses {
@@ -1751,10 +1754,10 @@ code {
     margin-left: 0;
   }
   .ring strong {
-    font-size: clamp(28px, 8.2vw, 43px);
+    font-size: clamp(1.8667rem, 8.2vw, 2.8667rem);
   }
   .ring span {
-    font-size: clamp(11px, 3vw, 15px);
+    font-size: clamp(0.7333rem, 3vw, 1rem);
   }
   .macros {
     display: grid;
@@ -1765,7 +1768,7 @@ code {
   .eaten {
     grid-column: span 3;
     margin-bottom: 0;
-    font-size: 15px;
+    font-size: 1rem;
   }
   .macro {
     display: flex;
@@ -1777,14 +1780,14 @@ code {
   }
   .macro span {
     gap: 4px;
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
   .macro svg {
     width: 15px;
     height: 15px;
   }
   .macro span:last-child {
-    font-size: 12px;
+    font-size: 0.8rem;
     gap: 4px;
     order: 3;
     white-space: normal;
@@ -1806,7 +1809,7 @@ code {
     margin-bottom: 6px;
   }
   .mealname b {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
   .mealname small {
     margin-top: 2px;
@@ -1818,14 +1821,14 @@ code {
     min-height: 36px;
   }
   .mealhead .textbtn {
-    font-size: 12px;
+    font-size: 0.8rem;
     gap: 5px;
   }
   .entry {
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
   .entry > small {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .water,
   .advice {
@@ -1833,14 +1836,14 @@ code {
     min-height: 176px;
   }
   .advice p {
-    font-size: 14px;
+    font-size: 0.9333rem;
     width: 66%;
   }
   .advice {
     gap: 13px;
   }
   .water header span {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .berries {
     right: -5%;
@@ -1848,7 +1851,7 @@ code {
     width: 35%;
   }
   h2 {
-    font-size: 21px;
+    font-size: 1.4rem;
   }
   .dialogbody {
     padding: 0 15px 21px;
@@ -1861,28 +1864,27 @@ code {
     width: 100%;
     border-radius: 23px 23px 0 0;
     margin: auto auto 0;
-    padding-bottom: env(safe-area-inset-bottom);
   }
   input,
   select {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
   .summary {
     padding: 10px;
     gap: 4px;
   }
   .summary b {
-    font-size: 13px;
+    font-size: 0.8667rem;
   }
   .summary small {
-    font-size: 11px;
+    font-size: 0.7333rem;
   }
   .tabs button {
     padding: 7px 9px;
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .foodinfo {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .row {
     gap: 8px;
@@ -1900,10 +1902,10 @@ code {
     gap: 6px;
   }
   h1 {
-    font-size: 24px;
+    font-size: 1.6rem;
   }
   h2 {
-    font-size: 19px;
+    font-size: 1.2667rem;
   }
   .utilities .icon {
     width: 32px;
@@ -1914,7 +1916,6 @@ code {
   }
   nav {
     grid-template-columns: 1fr 1fr 52px 1fr 1.25fr;
-    padding-inline: 5px;
     gap: 2px;
   }
   .tabs button {
@@ -1927,7 +1928,7 @@ code {
     grid-template-columns: 1fr 1fr;
   }
   .date {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .balance {
     padding-inline: 14px;
@@ -1936,13 +1937,13 @@ code {
     gap: 11px 6px;
   }
   .macro span {
-    font-size: 12px;
+    font-size: 0.8rem;
   }
   .macro span:last-child {
-    font-size: 11px;
+    font-size: 0.7333rem;
   }
   .ring span {
-    font-size: 11px;
+    font-size: 0.7333rem;
   }
   .bowl {
     right: -8%;
@@ -1952,7 +1953,7 @@ code {
     padding-inline: 13px;
   }
   .mealhead .textbtn {
-    font-size: 11px;
+    font-size: 0.7333rem;
   }
 }
 @media (min-width: 480px) and (max-width: 650px) {

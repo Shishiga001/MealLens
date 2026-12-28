@@ -1,4 +1,10 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react'
+import React, {
+  useLayoutEffect,
+  useEffect,
+  useState,
+  useRef,
+  useMemo,
+} from 'react'
 import { Custom } from './product-form'
 import { quickFoods, mealMatches, portionWeight, scaleRecipe } from './quick.js'
 import { RepeatList, ServingOptions } from './quick.jsx'
@@ -35,7 +41,17 @@ import { ReviewHeader, MatchInfo, PlateControl, Clarify } from './review'
 import { measures } from './estimate'
 import { DetailTool, Thumb } from './photo-tools'
 import { undoEntry, save, uuid, api, photo, putPhoto } from './store'
-import { Button, Field, Modal, Stats, Summary, Tabs, useApp, fmt } from './ui'
+import {
+  Button,
+  Choice,
+  Field,
+  Modal,
+  Stats,
+  Summary,
+  Tabs,
+  useApp,
+  fmt,
+} from './ui'
 import {
   search,
   title,
@@ -91,7 +107,7 @@ function PortionSelector({ item, apply }) {
           .replace('slice', 'ломтик')
           .replace('fruit', 'плод')
   return (
-    <select
+    <Choice
       value=""
       aria-label={t('Размер порции', 'Portion size')}
       onChange={(e) => apply(Number(e.target.value))}
@@ -104,7 +120,7 @@ function PortionSelector({ item, apply }) {
           {count} {translate(unit)} · {fmt(weight, 2)} {g}
         </option>
       ))}
-    </select>
+    </Choice>
   )
 }
 function Webcam({ onPhoto, onError }) {
@@ -158,7 +174,7 @@ function Webcam({ onPhoto, onError }) {
     <div className="stack">
       <video
         ref={ref}
-        style={{ width: '100%', maxHeight: '42vh', borderRadius: 14 }}
+        className="camera-feed"
         autoPlay
         muted
         playsInline
@@ -593,6 +609,11 @@ export function Editor({ defaultSlot }) {
     review,
     canDraft,
   ])
+  const feedback = useRef(null)
+  useLayoutEffect(() => {
+    if (!busy && !warning) return
+    feedback.current?.scrollIntoView({ block: 'nearest' })
+  }, [busy, warning])
   const lock = useRef(false)
   const [reading, read] = useState(false)
   const before = useRef(items.length)
@@ -605,10 +626,15 @@ export function Editor({ defaultSlot }) {
       scanInput.current?.scrollIntoView({ block: 'start' }),
     )
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (scrollToReview.current) {
-      document.querySelector('dialog')?.scrollTo(0, 0)
+      const dialog = scanInput.current?.closest('dialog')
+      dialog?.scrollTo(0, 0)
       scrollToReview.current = false
+      before.current = items.length
+      // WebKit can restore the old scroll position while the photo is decoded.
+      const frame = requestAnimationFrame(() => dialog?.scrollTo(0, 0))
+      return () => cancelAnimationFrame(frame)
     } else if (items.length > before.current && !items.at(-1)?.extra) {
       const rows = document.querySelectorAll('dialog .ingredient')
       rows[before.current]?.scrollIntoView({ block: 'nearest' })
@@ -1167,7 +1193,7 @@ export function Editor({ defaultSlot }) {
               />
             )}
             {!cooking && (
-              <div className="fields">
+              <div className="fields meal-time">
                 <Field
                   label={t('Приём пищи', 'Meal')}
                   options={slots}
@@ -1238,7 +1264,7 @@ export function Editor({ defaultSlot }) {
                         : undefined
                   }
                 >
-                  <div className="row">
+                  <div className="row ingredient-line">
                     <button
                       className="foodinfo"
                       onClick={() => {
@@ -1263,6 +1289,7 @@ export function Editor({ defaultSlot }) {
                     </button>
                     <input
                       aria-label={t('Масса', 'Grams')}
+                      inputMode="decimal"
                       type="number"
                       min="0.1"
                       max="20000"
@@ -1373,7 +1400,7 @@ export function Editor({ defaultSlot }) {
                       </div>
                     )}
                   {options && (
-                    <select
+                    <Choice
                       aria-label={t('Приготовление', 'Preparation')}
                       value={x.id}
                       onChange={(e) =>
@@ -1385,7 +1412,7 @@ export function Editor({ defaultSlot }) {
                           {title(f, en)}
                         </option>
                       ))}
-                    </select>
+                    </Choice>
                   )}
                   {x.estimate ? (
                     <details className="portion-options">
@@ -1626,7 +1653,7 @@ export function Editor({ defaultSlot }) {
             />
           </div>
           {busy && (
-            <div className="loading scan-busy" role="status">
+            <div ref={feedback} className="loading scan-busy" role="status">
               {mode === 1
                 ? t('Сопоставляю снимки · ', 'Comparing views · ') +
                   images.length
@@ -1634,7 +1661,7 @@ export function Editor({ defaultSlot }) {
             </div>
           )}
           {warning && (
-            <p role="alert" className="warning">
+            <p ref={feedback} role="alert" className="warning">
               {warning}
             </p>
           )}
